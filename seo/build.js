@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * LaptopPro SEO build — run after you change products, prices or your domain:
+ * IT World SEO build — run after you change products, prices or your domain:
  *     node seo/build.js                           (uses SITE_URL below)
  *     SITE_URL=https://www.yourshop.in node seo/build.js
  *
@@ -13,7 +13,7 @@
 const fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, "..");
 const SITE_URL = (process.env.SITE_URL || "https://www.laptoppro.in").replace(/\/+$/, "");   // <- put your real domain here
-const WA = "919777927779", WA_SHOW = "+91 97779 27779", NAME = "LaptopPro";
+const WA = "919777927779", WA_SHOW = "+91 97779 27779", NAME = "IT World";
 const { P, CATS } = require("./data.js")();
 const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
 const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -21,13 +21,13 @@ const abs = p => SITE_URL + "/" + p.replace(/^\//, "");
 const FAVICON = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1d5bea"/><rect x="16" y="17" width="32" height="22" rx="3" fill="none" stroke="#fff" stroke-width="4"/><path d="M10 45h44l-4 6H14z" fill="#fff"/></svg>');
 
 const PAGES = {
-  "index.html":   {t:"LaptopPro | Buy Laptops, Gaming PCs & Accessories Online in India", d:"Shop genuine laptops, gaming PCs and accessories from Apple, Dell, HP, Lenovo, ASUS, Acer and MSI. Best prices, brand warranty, easy returns. Order on WhatsApp " + WA_SHOW + ".", img:"home"},
-  "shop.html":    {t:"Shop Laptops, Desktops & Accessories | LaptopPro", d:"Browse all laptops, gaming PCs, workstations and accessories. Filter by category, brand and price. Order on WhatsApp.", img:"default"},
-  "deals.html":   {t:"Laptop Deals & Offers – Up to 30% Off | LaptopPro", d:"Year-end laptop sale: up to 30% off on Dell, HP, Lenovo, ASUS, Acer and MSI. Student offers, gaming deals and business bulk pricing.", img:"default"},
-  "about.html":   {t:"About LaptopPro | Genuine Laptops with Personal WhatsApp Support", d:"LaptopPro sells genuine, sealed laptops and gadgets with official brand warranty. Chat with a real person on WhatsApp to choose the right laptop.", img:"default"},
-  "contact.html": {t:"Contact LaptopPro | WhatsApp " + WA_SHOW, d:"Questions about a laptop, an order or a warranty? Message LaptopPro on WhatsApp " + WA_SHOW + " or email support@laptoppro.in.", img:"default"},
-  "cart.html":    {t:"Your Cart | LaptopPro", d:"Review your cart and send your order on WhatsApp.", img:"default", noindex:true},
-  "product.html": {t:"Product Details | LaptopPro", d:"Laptop specifications, price and WhatsApp ordering.", img:"default", noindex:true},
+  "index.html":   {t:"IT World | Buy Laptops, Gaming PCs & Accessories Online in India", d:"Shop genuine laptops, gaming PCs and accessories from Apple, Dell, HP, Lenovo, ASUS, Acer and MSI. Best prices, brand warranty, easy returns. Order on WhatsApp " + WA_SHOW + ".", img:"home"},
+  "shop.html":    {t:"Shop Laptops, Desktops & Accessories | IT World", d:"Browse all laptops, gaming PCs, workstations and accessories. Filter by category, brand and price. Order on WhatsApp.", img:"default"},
+  "deals.html":   {t:"Laptop Deals & Offers – Up to 30% Off | IT World", d:"Year-end laptop sale: up to 30% off on Dell, HP, Lenovo, ASUS, Acer and MSI. Student offers, gaming deals and business bulk pricing.", img:"default"},
+  "about.html":   {t:"About IT World | Genuine Laptops with Personal WhatsApp Support", d:"IT World sells genuine, sealed laptops and gadgets with official brand warranty. Chat with a real person on WhatsApp to choose the right laptop.", img:"default"},
+  "contact.html": {t:"Contact IT World | WhatsApp " + WA_SHOW, d:"Questions about a laptop, an order or a warranty? Message IT World on WhatsApp " + WA_SHOW + " or email support@laptoppro.in.", img:"default"},
+  "cart.html":    {t:"Your Cart | IT World", d:"Review your cart and send your order on WhatsApp.", img:"default", noindex:true},
+  "product.html": {t:"Product Details | IT World", d:"Laptop specifications, price and WhatsApp ordering.", img:"default", noindex:true},
 };
 const ogImg = slug => fs.existsSync(path.join(ROOT, "assets/og", slug + ".jpg")) ? "assets/og/" + slug + ".jpg" : "assets/og/default.jpg";
 

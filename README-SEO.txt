@@ -1,4 +1,4 @@
-LaptopPro – SEO & link previews
+IT World – SEO & link previews
 ================================
 1. Open seo/build.js and set SITE_URL to your real domain (default is https://www.laptoppro.in).
 2. Run:  node seo/build.js      (or:  SITE_URL=https://yourdomain.in node seo/build.js)
