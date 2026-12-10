@@ -33,6 +33,7 @@ const I = {
   clock:'<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   pin:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
   filter:'<svg class="ic" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg>',
+  eye:'<svg class="ic" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
   swap:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>',
 };
 const WA_SVG = '<svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.6-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>';
@@ -281,7 +282,14 @@ function footer(){
       <small>Your order opens in a WhatsApp chat with ${WA_SHOW}. Send the message to confirm.</small>
     </div>
   </aside>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>`;
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="qv" id="qv" role="dialog" aria-modal="true" aria-labelledby="qvTitle" hidden>
+    <div class="qv-back" data-qvclose></div>
+    <div class="qv-box">
+      <button class="qv-x" type="button" data-qvclose aria-label="Close quick view">${I.close}</button>
+      <div class="qv-body" id="qvBody"></div>
+    </div>
+  </div>`;
 }
 
 /* ---------- Components ---------- */
@@ -297,8 +305,9 @@ function card(p){
     <div class="card-media">
       <span class="off-tag">-${p.off}%</span>
       <button class="wish ${wish.includes(p.id)?"on":""}" data-wish="${p.id}" type="button" aria-label="Save ${esc(p.name)} to wishlist">${I.heart}</button>
+      <button class="qv-btn" data-qv="${p.id}" type="button" aria-label="Quick view ${esc(p.name)}" title="Quick view">${I.eye}</button>
       <a class="thumb" href="${pUrl(p)}" aria-label="View details of ${esc(p.name)}">${imgTag(p)}</a>
-      <div class="quick"><a href="${pUrl(p)}">Quick view ${I.arrow}</a></div>
+      <div class="quick"><button type="button" data-qv="${p.id}">${I.eye} Quick view</button></div>
     </div>
     <div class="card-body">
       <div class="meta"><span class="br">${esc(p.brand)}</span><span class="rate"><i>★</i>${p.rating}<small>(${p.rev})</small></span></div>
@@ -379,6 +388,48 @@ $("#searchForm").addEventListener("submit", e=>{
 });
 $("#newsForm").addEventListener("submit", e=>{ e.preventDefault(); toast("Subscribed! Watch your inbox for deals."); $("#newsEmail").value=""; });
 
+/* ---------- Quick view ---------- */
+let qvLast = null;
+function openQV(id){
+  const p = byId(id); if(!p) return;
+  qvLast = document.activeElement;
+  let q = 1;
+  const specs = Object.entries(p.specs).slice(0,6).map(([k,v])=>`<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join("");
+  $("#qvBody").innerHTML = `
+    <div class="qv-media"><span class="off-tag">-${p.off}%</span>${imgTag(p,"",true)}</div>
+    <div class="qv-info">
+      <a class="pd-brand" href="shop.html#brand-${slug(p.brand)}">${esc(p.brand)}</a>
+      <h2 id="qvTitle">${esc(p.name)}</h2>
+      <div class="stars">${stars(p.rating)}<small>${p.rating} · ${p.rev} reviews</small></div>
+      <div class="pd-price"><b>${inr(p.price)}</b><s>MRP ${inr(p.mrp)}</s><span class="save">Save ${inr(p.mrp-p.price)}</span></div>
+      <p class="muted qv-about">${esc(p.about||p.spec)}</p>
+      <table class="spec-table qv-specs"><tbody>${specs}</tbody></table>
+      <div class="buy-row">
+        <div class="qty lg"><button type="button" data-qvq="-1" aria-label="Decrease quantity">−</button><span id="qvQty">1</span><button type="button" data-qvq="1" aria-label="Increase quantity">+</button></div>
+        <button class="btn btn-primary" type="button" id="qvAdd">${I.cart}Add to Cart</button>
+        <a class="btn btn-wa" id="qvWa" href="${waLink(productMsg(p))}" target="_blank" rel="noopener">${WA_SVG}WhatsApp</a>
+      </div>
+      <a class="link-blue" href="${pUrl(p)}">View full details ${I.arrow}</a>
+    </div>`;
+  const setQ = n => { q = Math.max(1, Math.min(10, n)); $("#qvQty").textContent = q; $("#qvWa").href = waLink(productMsg(p,q)); };
+  $$("[data-qvq]").forEach(b=>b.onclick = () => setQ(q + +b.dataset.qvq));
+  $("#qvAdd").onclick = () => { addToCart(p.id, q); closeQV(); };
+  const m = $("#qv"); m.hidden = false; document.body.style.overflow = "hidden";
+  requestAnimationFrame(()=>m.classList.add("show"));
+  setTimeout(()=>$(".qv-x").focus(), 50);
+}
+function closeQV(){
+  const m = $("#qv"); if(m.hidden) return;
+  m.classList.remove("show"); document.body.style.overflow = "";
+  setTimeout(()=>{ m.hidden = true; }, 280);
+  qvLast && qvLast.focus && qvLast.focus();
+}
+document.addEventListener("click", e=>{
+  const o = e.target.closest("[data-qv]"); if(o){ e.preventDefault(); openQV(o.dataset.qv); return; }
+  if(e.target.closest("[data-qvclose]")) closeQV();
+});
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeQV(); });
+
 /* ================= PAGES ================= */
 
 /* ---------- Home ---------- */
@@ -390,6 +441,61 @@ function heroArt(){
     <div class="float-chip c2"><span class="ci">${I.truck}</span><span><b>Free delivery</b>Pan-India, 3–6 days</span></div>
     <div class="sale-ring"><div><small>UP TO</small><b>25<sup>%</sup></b><small>OFF</small></div></div>
   </div>`;
+}
+function initHero(){
+  const track = $("#hsTrack"); if(!track) return;
+  const SLIDES = [17,1,3,5,14,4].map(byId).filter(Boolean);
+  const ACC = ["#ff3d6e","#8fa6ff","#ff8fd8","#7c4dff","#7aa2ff","#22d3ee"];
+  track.innerHTML = SLIDES.map((p,i)=>{
+    const pills = p.spec.split("|").map(x=>x.trim()).filter(Boolean).slice(0,4).map(x=>`<span>${esc(x)}</span>`).join("");
+    return `<div class="hs-slide${i?"":" on"}" style="--acc:${ACC[i%ACC.length]}" role="group" aria-roledescription="slide" aria-label="${i+1} of ${SLIDES.length}: ${esc(p.name)}" ${i?'aria-hidden="true"':""}>
+      <div class="hs-copy">
+        <span class="hs-tag"><b>-${p.off}%</b>${esc(p.cat)}</span>
+        <span class="hs-brand">${esc(p.brand)}</span>
+        <h2>${esc(p.name)}</h2>
+        <div class="hs-pills">${pills}</div>
+        <div class="hs-price"><b>${inr(p.price)}</b><s>${inr(p.mrp)}</s><em>Save ${inr(p.mrp-p.price)}</em></div>
+        <div class="hs-acts">
+          <a class="btn btn-primary" href="${pUrl(p)}">Shop Now ${I.arrow}</a>
+          <button class="btn btn-ghost" type="button" data-add="${p.id}">${I.cart}<span>Add to Cart</span></button>
+          <button class="hs-eye" type="button" data-qv="${p.id}" aria-label="Quick view ${esc(p.name)}" title="Quick view">${I.eye}</button>
+        </div>
+      </div>
+      <a class="hs-media" href="${pUrl(p)}" tabindex="-1" aria-hidden="true"><span class="hs-glow"></span><span class="hs-disc"></span>
+        <img src="${IMG(p.img)}" alt="" ${i?'':'fetchpriority="high"'} decoding="async"></a>
+    </div>`;
+  }).join("");
+  $("#hsThumbs").innerHTML = SLIDES.map((p,i)=>`<button class="hs-thumb${i?"":" on"}" type="button" role="tab" aria-selected="${!i}" aria-label="${esc(p.name)}" data-go="${i}">
+      <img src="${IMG(p.img)}" alt="" loading="lazy"><span><b>${esc(p.name)}</b><small>${inr(p.price)}</small></span><i class="bar"></i></button>`).join("");
+  const accMax = Math.max(...P.filter(p=>p.cat==="Accessories").map(p=>p.off));
+  const gam = P.filter(p=>p.cat==="Gaming Laptops"), gamMax = Math.max(...gam.map(p=>p.off));
+  $("#heroSide").innerHTML = `
+    <a class="side-promo sp1" href="shop.html#cat-accessories"><span><small>Accessories</small><b>Up to ${accMax}% off</b><em>Headphones, earbuds &amp; watches ${I.arrow}</em></span><img src="${IMG("headphones-copper")}" alt="" loading="lazy"></a>
+    <a class="side-promo sp2" href="shop.html#cat-gaming-laptops"><span><small>Gaming Week</small><b>Up to ${gamMax}% off</b><em>${gam.length} gaming models ${I.arrow}</em></span><img src="${IMG("msi-katana-15")}" alt="" loading="lazy"></a>`;
+  const slides = $$(".hs-slide", track), thumbs = $$(".hs-thumb");
+  let cur = 0;
+  const go = n => {
+    n = (n + slides.length) % slides.length; if(n === cur) return;
+    const dir = n > cur ? 1 : -1;
+    slides[cur].classList.remove("on"); slides[cur].setAttribute("aria-hidden","true");
+    slides[n].style.setProperty("--dir", dir);
+    slides[n].classList.add("on"); slides[n].removeAttribute("aria-hidden");
+    thumbs.forEach((t,i)=>{ t.classList.toggle("on", i===n); t.setAttribute("aria-selected", i===n); });
+    cur = n;
+    const t = thumbs[n]; t.parentNode.scrollTo({left: t.offsetLeft - 12, behavior:"smooth"});
+  };
+  /* Autoplay is driven by the active thumb's progress bar: when its animation ends, advance.
+     Hovering the slider pauses the bar (and so the autoplay); reduced-motion turns it off. */
+  $("#hsThumbs").addEventListener("animationend", e=>{ if(e.target.classList.contains("bar")) go(cur+1); });
+  $("#hsThumbs").addEventListener("click", e=>{ const b=e.target.closest("[data-go]"); if(b) go(+b.dataset.go); });
+  $("#hsPrev").onclick = () => go(cur-1);
+  $("#hsNext").onclick = () => go(cur+1);
+  const hs = $("#heroSlider");
+  hs.addEventListener("keydown", e=>{ if(e.key==="ArrowLeft") go(cur-1); if(e.key==="ArrowRight") go(cur+1); });
+  let x0 = null;
+  hs.addEventListener("pointerdown", e=>{ if(e.pointerType!=="mouse") x0 = e.clientX; });
+  hs.addEventListener("pointerup", e=>{ if(x0===null) return; const dx = e.clientX - x0; x0 = null; if(Math.abs(dx) > 45) go(cur + (dx < 0 ? 1 : -1)); });
+  document.addEventListener("visibilitychange", ()=>hs.classList.toggle("paused", document.hidden));
 }
 function dealArt(){
   return `<div class="deal-stage"><svg viewBox="0 0 300 200" aria-hidden="true"><ellipse cx="150" cy="100" rx="128" ry="92" fill="none" stroke="#7b6bff" stroke-width="4" opacity=".9"/><ellipse cx="150" cy="100" rx="140" ry="98" fill="none" stroke="#4d7dff" stroke-width="1.5" opacity=".5"/></svg>
@@ -406,7 +512,7 @@ function startCountdown(){
   tick(); setInterval(tick,1000);
 }
 if(page==="home"){
-  $("#heroSvg").innerHTML = heroArt();
+  initHero();
   $("#dealSvg").innerHTML = dealArt();
   const n = c => P.filter(p=>p.cat===c.name).length;
   $("#cats").innerHTML = CATS.map((c,i)=>`<a class="cat" href="shop.html#cat-${c.slug}">

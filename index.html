@@ -37,22 +37,15 @@
 <div id="site-header"></div>
 
 <main id="home">
-  <div class="hero"><div class="wrap">
-    <div class="copy">
-      <span class="pill"><b>NEW</b>Year-end sale is live: up to 30% off</span>
-      <h1>Powerful laptops. <span>Limitless possibilities.</span></h1>
-      <p class="lead">Genuine laptops, gaming rigs and accessories from the brands you trust, with real experts on WhatsApp to help you pick the right one.</p>
-      <div class="btns">
-        <a href="shop.html" class="btn btn-primary">Shop Laptops <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a href="#categories" class="btn btn-ghost">Explore Categories</a>
-      </div>
-      <div class="hero-stats">
-        <div><b>7</b><small>Top brands</small></div>
-        <div><b>35+</b><small>Laptops &amp; gadgets</small></div>
-        <div><b>7-day</b><small>Easy returns</small></div>
-      </div>
+  <div class="hero hero-shop"><div class="wrap">
+    <h1 class="sr">IT World: laptops, gaming PCs and accessories</h1>
+    <div class="hs" id="heroSlider" aria-roledescription="carousel" aria-label="Featured products" tabindex="0">
+      <div class="hs-track" id="hsTrack"></div>
+      <button class="hs-nav prev" id="hsPrev" type="button" aria-label="Previous product"><svg class="ic" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+      <button class="hs-nav next" id="hsNext" type="button" aria-label="Next product"><svg class="ic" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+      <div class="hs-thumbs" id="hsThumbs" role="tablist" aria-label="Choose a product"></div>
     </div>
-    <div class="hero-art"><div id="heroSvg"></div></div>
+    <aside class="hero-side" id="heroSide"></aside>
   </div></div>
 
   <div class="trust-strip"><div class="wrap"><div class="trust">
