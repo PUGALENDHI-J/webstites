@@ -445,7 +445,7 @@ function heroArt(){
 function initHero(){
   const track = $("#hsTrack"); if(!track) return;
   const SLIDES = [17,1,3,5,14,4].map(byId).filter(Boolean);
-  const ACC = ["#ff3d6e","#8fa6ff","#ff8fd8","#7c4dff","#7aa2ff","#22d3ee"];
+  const ACC = ["#1d5bea","#0ea5e9","#7c3aed","#ea580c","#059669","#e11d48"];
   track.innerHTML = SLIDES.map((p,i)=>{
     const pills = p.spec.split("|").map(x=>x.trim()).filter(Boolean).slice(0,4).map(x=>`<span>${esc(x)}</span>`).join("");
     return `<div class="hs-slide${i?"":" on"}" style="--acc:${ACC[i%ACC.length]}" role="group" aria-roledescription="slide" aria-label="${i+1} of ${SLIDES.length}: ${esc(p.name)}" ${i?'aria-hidden="true"':""}>
@@ -457,7 +457,7 @@ function initHero(){
         <div class="hs-price"><b>${inr(p.price)}</b><s>${inr(p.mrp)}</s><em>Save ${inr(p.mrp-p.price)}</em></div>
         <div class="hs-acts">
           <a class="btn btn-primary" href="${pUrl(p)}">Shop Now ${I.arrow}</a>
-          <button class="btn btn-ghost" type="button" data-add="${p.id}">${I.cart}<span>Add to Cart</span></button>
+          <button class="btn btn-outline" type="button" data-add="${p.id}">${I.cart}<span>Add to Cart</span></button>
           <button class="hs-eye" type="button" data-qv="${p.id}" aria-label="Quick view ${esc(p.name)}" title="Quick view">${I.eye}</button>
         </div>
       </div>
@@ -514,6 +514,19 @@ function startCountdown(){
 if(page==="home"){
   initHero();
   $("#dealSvg").innerHTML = dealArt();
+  if($("#kpis")){
+    const nb = new Set(P.map(p=>p.brand)).size, best = Math.max(...P.map(p=>p.off));
+    $("#kpis").innerHTML = [[P.length+"+","Genuine products in stock"],[nb,"Top brands, one store"],["Up to "+best+"%","Off on selected models"],["7 days","Easy replacement"]]
+      .map(([b,s])=>`<div><b>${b}</b><small>${s}</small></div>`).join("");
+  }
+  if($("#budget")){
+    const ub = CATS.find(c=>c.name==="Ultrabooks");
+    const tiers = [[50000,"Students & everyday","Under ₹50,000","lenovo-ideapad-slim-3"],[80000,"Work & study","Under ₹80,000","acer-swift-go-14"],[120000,"Creators & gaming","Under ₹1,20,000","asus-rog-zephyrus-g14"],[0,"Thin, light & premium","Premium ultrabooks","macbook-pro-14"]];
+    $("#budget").innerHTML = tiers.map(([max,who,label,img])=>{
+      const n = max ? P.filter(p=>p.price<=max).length : P.filter(p=>p.cat==="Ultrabooks").length;
+      return `<a class="bud" href="shop.html#${max?"under-"+max:"cat-"+(ub?ub.slug:"")}"><small>${who}</small><b>${label}</b><span>${max?n+" products":n+" ultrabooks"}</span><em>Shop now ${I.arrow}</em><img src="${IMG(img)}" alt="" loading="lazy" decoding="async"></a>`;
+    }).join("");
+  }
   const n = c => P.filter(p=>p.cat===c.name).length;
   $("#cats").innerHTML = CATS.map((c,i)=>`<a class="cat" href="shop.html#cat-${c.slug}">
       ${i===0 ? `<span><b>${c.name}</b><small>${c.sub}</small><span class="cnt">${n(c)} models</span></span>
@@ -556,6 +569,7 @@ if(page==="shop"){
     F = {cats:new Set(), brands:new Set(), max:maxPrice, q:"", sort:F.sort, wish:false, deals:false};
     if(h.startsWith("cat-")){ const c = CATS.find(c=>c.slug===h.slice(4)); if(c) F.cats.add(c.name); }
     else if(h.startsWith("brand-")){ const b = brands.find(b=>slug(b)===h.slice(6)); if(b) F.brands.add(b); }
+    else if(/^under-\d+$/.test(h)) F.max = Math.min(maxPrice, +h.slice(6));
     else if(h==="wishlist") F.wish = true;
     else if(h==="deals"){ F.deals = true; F.sort = "discount"; }
     else if(h==="search"){ try{ F.q = sessionStorage.getItem("lp_q")||""; const qc = sessionStorage.getItem("lp_qcat"); const c = CATS.find(c=>c.slug===qc); if(c) F.cats.add(c.name); }catch(e){} $("#q").value = F.q; }
