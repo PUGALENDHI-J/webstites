@@ -189,35 +189,50 @@ const NAV = [
   ["contact","Contact Us","contact.html"],
 ];
 function header(){
+  const mark = `<span class="mark">${LOGO_SVG("#fff")}</span>`;
   return `
   <div class="topbar"><div class="wrap">
-    <span class="addr">${I.pin}Pan-India Delivery</span>
-    <span class="ship">${I.truck}Free Shipping on orders over ${inr(FREE_SHIP)}</span>
-    <span>${I.chat}WhatsApp: ${WA_SHOW}</span>
-    <div class="links"><a href="#" data-wa="Hi LaptopPro, I want to track my order. Order ID: ">Track Order</a><i>|</i><a href="contact.html">Help Center</a></div>
+    <div class="tb-msg">
+      <span>${I.truck}<b>Free shipping</b> on orders over ${inr(FREE_SHIP)}</span>
+      <span>${I.shield}100% genuine, sealed &amp; brand warranty</span>
+      <span>${I.chat}Order on WhatsApp <b>${WA_SHOW}</b></span>
+    </div>
+    <div class="links"><a href="#" data-wa="Hi LaptopPro, I want to track my order. Order ID: ">Track Order</a><a href="contact.html">Help Center</a></div>
   </div></div>
-  <header class="main"><div class="wrap">
-    <a href="${HOME}" class="logo" aria-label="LaptopPro home">${LOGO_SVG("currentColor")}<span><b>Laptop<em>Pro</em></b><small>Power Your Potential</small></span></a>
+  <header class="site-head" id="navbar"><div class="wrap head-row">
+    <a href="${HOME}" class="logo" aria-label="LaptopPro home">${mark}<span><b>Laptop<em>Pro</em></b><small>Power Your Potential</small></span></a>
+    <ul class="navlinks">
+      <li><a href="${HOME}" class="${page==="home"?"active":""}">Home</a></li>
+      <li class="cat-wrap" id="catWrap">
+        <button class="cat-btn" id="catBtn" type="button" aria-expanded="false">Categories ${I.chev}</button>
+        <div class="cat-menu">${CATS.map(c=>`<a class="cm" href="shop.html#cat-${c.slug}"><img src="${IMG(c.img)}" alt="" loading="lazy"><span>${c.name}<small>${c.sub}</small></span></a>`).join("")}<a class="cm all" href="shop.html">Browse all products ${I.arrow}</a></div>
+      </li>
+      <li><a href="shop.html" class="${page==="shop"?"active":""}">Shop</a></li>
+      <li><a href="deals.html" class="${page==="deals"?"active":""}">Deals</a></li>
+      <li class="opt-l"><a href="shop.html#cat-business-laptops">Business</a></li>
+      <li><a href="about.html" class="${page==="about"?"active":""}">About</a></li>
+      <li><a href="contact.html" class="${page==="contact"?"active":""}">Contact</a></li>
+    </ul>
     <form class="search" id="searchForm" role="search">
-      <input id="q" type="search" placeholder="Search laptops, brands, categories..." aria-label="Search">
-      <select id="qcat" aria-label="Category"><option value="all">All Categories</option>${CATS.map(c=>`<option value="${c.slug}">${c.name}</option>`).join("")}</select>
+      <input id="q" type="search" placeholder="Search laptops..." aria-label="Search">
+      <select id="qcat" aria-label="Category"><option value="all">All</option>${CATS.map(c=>`<option value="${c.slug}">${c.name}</option>`).join("")}</select>
       <button type="submit" aria-label="Search">${I.search}</button>
     </form>
     <div class="hicons">
-      <a class="hicon hide-m" href="#" data-wa="Hi LaptopPro, please help me compare these laptops: ">${I.swap}Compare</a>
-      <a class="hicon" href="shop.html#wishlist">${I.heart}Wishlist<span class="badge" id="wishCount" hidden>0</span></a>
-      <button class="hicon" id="cartBtn" type="button">${I.cart}Cart<span class="badge" id="cartCount">0</span></button>
-      <a class="hicon hide-m" href="#" data-wa="Hi LaptopPro, I'd like to create an account.">${I.user}Sign In</a>
-      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">${I.menu}</button>
+      <button class="hicon search-btn" id="searchBtn" type="button" aria-label="Search">${I.search}</button>
+      <a class="hicon" href="shop.html#wishlist" aria-label="Wishlist">${I.heart}<span class="lbl">Wishlist</span><span class="badge" id="wishCount" hidden>0</span></a>
+      <button class="hicon" id="cartBtn" type="button" aria-label="Cart">${I.cart}<span class="lbl">Cart</span><span class="badge" id="cartCount">0</span></button>
+      <button class="hicon menu-btn" id="menuBtn" type="button" aria-label="Open menu">${I.menu}</button>
     </div>
+    <a class="head-cta" href="#" data-wa="Hi LaptopPro, I need help choosing a laptop.">${WA_SVG}<span>Talk to an expert</span></a>
   </div></header>
-  <nav class="navbar" id="navbar"><div class="wrap">
-    <div class="cat-wrap" id="catWrap">
-      <button class="cat-btn" id="catBtn" type="button" aria-expanded="false">${I.menu}SHOP BY CATEGORY</button>
-      <div class="cat-menu"><a class="cm" href="shop.html">All Products</a>${CATS.map(c=>`<a class="cm" href="shop.html#cat-${c.slug}">${c.name}</a>`).join("")}</div>
-    </div>
-    <ul class="navlinks">${NAV.map(([k,l,h])=>`<li><a href="${h}" class="${k===page?"active":""}">${l}</a></li>`).join("")}</ul>
-  </div></nav>`;
+  <nav class="mnav" id="mnav" aria-label="Menu">
+    <div class="mnav-head"><a href="${HOME}" class="logo">${mark}<span><b>Laptop<em>Pro</em></b></span></a><button id="mnavClose" type="button" aria-label="Close menu">${I.close}</button></div>
+    ${NAV.map(([k,l,h])=>`<a class="ml ${k===page?"active":""}" href="${h}">${l}${I.arrow.replace('class="ic"','class="ic" style="width:16px;height:16px;opacity:.4"')}</a>`).join("")}
+    <h5>Categories</h5>
+    <div class="mcats">${CATS.map(c=>`<a href="shop.html#cat-${c.slug}"><img src="${IMG(c.img)}" alt="" loading="lazy">${c.name}</a>`).join("")}</div>
+    <a class="btn btn-wa" href="#" data-wa="Hi LaptopPro, I need help choosing a laptop.">${WA_SVG}Chat on WhatsApp</a>
+  </nav>`;
 }
 function footer(){
   return `
@@ -229,7 +244,7 @@ function footer(){
     </div>
     <div class="foot-grid">
       <div>
-        <a href="${HOME}" class="logo">${LOGO_SVG("#fff")}<span><b>Laptop<em>Pro</em></b><small>Power Your Potential</small></span></a>
+        <a href="${HOME}" class="logo"><span class="mark">${LOGO_SVG("#fff")}</span><span><b>Laptop<em>Pro</em></b><small>Power Your Potential</small></span></a>
         <p>Your one-stop destination for premium laptops and gadgets. Quality, trust, and performance guaranteed.</p>
         <div class="social">
           <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ic" viewBox="0 0 24 24"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg></a>
@@ -237,6 +252,7 @@ function footer(){
           <a href="https://x.com" target="_blank" rel="noopener" aria-label="X"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></svg></a>
           <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></a>
         </div>
+        <div class="pay"><span>VISA</span><span>MasterCard</span><span>RuPay</span><span>UPI</span><span>GPay</span><span>PhonePe</span></div>
       </div>
       <div><h4>Quick Links</h4><ul><li><a href="${HOME}">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="deals.html#brands">Brands</a></li><li><a href="deals.html">Deals</a></li><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
       <div><h4>Customer Service</h4><ul><li><a href="#" data-wa="Hi LaptopPro, I want to track my order. Order ID: ">Track Order</a></li><li><a href="contact.html#faq">Shipping &amp; Delivery</a></li><li><a href="contact.html#faq">Returns &amp; Refunds</a></li><li><a href="contact.html#faq">Warranty</a></li><li><a href="contact.html#faq">FAQs</a></li><li><a href="contact.html">Help Center</a></li></ul></div>
@@ -245,13 +261,14 @@ function footer(){
         <li>${I.chat}<span>WhatsApp orders:<br><b style="color:#fff;user-select:all">${WA_SHOW}</b></span></li>
         <li>${I.phone}<span style="user-select:all">${WA_SHOW}</span></li>
         <li>${I.mail}<span>support@laptoppro.in</span></li>
-        <li><a class="btn btn-wa" style="padding:9px 14px;font-size:11px" href="#" data-wa="Hi LaptopPro, I'd like to order a gadget.">Chat on WhatsApp</a></li>
+        <li><a class="btn btn-wa btn-sm" href="#" data-wa="Hi LaptopPro, I'd like to order a gadget.">Chat on WhatsApp</a></li>
       </ul></div>
-      <div><h4>We Accept</h4><div class="pay"><span>VISA</span><span>MasterCard</span><span>RuPay</span><span>UPI</span><span>GPay</span><span>PhonePe</span></div></div>
+      
     </div>
   </div>
   <div class="copy"><div class="wrap"><span>© 2026 LaptopPro. All Rights Reserved.</span><span>Privacy Policy &nbsp;|&nbsp; Terms &amp; Conditions</span></div></div>
   </footer>
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top">${I.arrow}</button>
   <a class="wa-float" href="#" data-wa="Hi LaptopPro, I'd like to order a gadget." aria-label="Order on WhatsApp">${WA_SVG}</a>
   <div class="overlay" id="overlay"></div>
   <aside class="drawer" id="drawer" aria-label="Shopping cart">
@@ -259,7 +276,7 @@ function footer(){
     <div class="drawer-body" id="cartBody"></div>
     <div class="drawer-foot" id="cartFoot">
       <div class="total"><span>Total</span><span id="cartTotal">₹0</span></div>
-      <a class="btn btn-outline" href="cart.html" style="justify-content:center">View Cart &amp; Checkout</a>
+      <a class="btn btn-outline" href="cart.html">View Cart &amp; Checkout</a>
       <a class="btn btn-wa" id="cartWa" href="#" target="_blank" rel="noopener">${WA_SVG.replace("<svg",'<svg style="width:18px;height:18px;fill:#fff"')}Order on WhatsApp</a>
       <small>Your order opens in a WhatsApp chat with ${WA_SHOW}. Send the message to confirm.</small>
     </div>
@@ -275,19 +292,25 @@ const absUrl = u => { try{ return new URL(u, location.href).href; }catch(e){ ret
 const newOrderId = () => "LP" + new Date().toISOString().slice(2,10).replace(/-/g,"") + "-" + Math.random().toString(36).slice(2,6).toUpperCase();
 const orderId = () => { try{ let v=sessionStorage.getItem("lp_oid"); if(!v){ v=newOrderId(); sessionStorage.setItem("lp_oid",v); } return v; }catch(e){ return "LP-"+Date.now().toString(36).toUpperCase(); } };
 function card(p){
+  const pills = p.spec.split("|").map(x=>x.trim()).filter(Boolean).slice(0,3).map(x=>`<span>${esc(x)}</span>`).join("");
   return `<article class="card">
-    <span class="off-tag">-${p.off}%</span>
-    <button class="wish ${wish.includes(p.id)?"on":""}" data-wish="${p.id}" type="button" aria-label="Save ${esc(p.name)} to wishlist">${I.heart}</button>
-    <a class="thumb" href="${pUrl(p)}" aria-label="View details of ${esc(p.name)}">${imgTag(p)}</a>
-    <div class="rule"></div>
-    <h3><a href="${pUrl(p)}">${esc(p.name)}</a></h3>
-    <div class="spec">${esc(p.spec)}</div>
-    <div class="price"><b>${inr(p.price)}</b><s>${inr(p.mrp)}</s></div>
-    <div class="foot"><span class="stars">${stars(p.rating)}<small>(${p.rev})</small></span>
-      <button class="add" data-add="${p.id}" type="button" aria-label="Add ${esc(p.name)} to cart" title="Add to cart">${I.cart}</button></div>
-    <div class="actions">
-      <a class="btn-view" href="${pUrl(p)}">View Details ${I.arrow}</a>
-      <a class="wa-ic" href="${waLink(productMsg(p))}" target="_blank" rel="noopener" aria-label="Order ${esc(p.name)} on WhatsApp" title="Order on WhatsApp">${WA_SVG}</a>
+    <div class="card-media">
+      <span class="off-tag">-${p.off}%</span>
+      <button class="wish ${wish.includes(p.id)?"on":""}" data-wish="${p.id}" type="button" aria-label="Save ${esc(p.name)} to wishlist">${I.heart}</button>
+      <a class="thumb" href="${pUrl(p)}" aria-label="View details of ${esc(p.name)}">${imgTag(p)}</a>
+      <div class="quick"><a href="${pUrl(p)}">Quick view ${I.arrow}</a></div>
+    </div>
+    <div class="card-body">
+      <div class="meta"><span class="br">${esc(p.brand)}</span><span class="rate"><i>★</i>${p.rating}<small>(${p.rev})</small></span></div>
+      <h3><a href="${pUrl(p)}">${esc(p.name)}</a></h3>
+      <div class="pills">${pills}</div>
+      <div class="card-foot">
+        <div class="price"><b>${inr(p.price)}</b><s>${inr(p.mrp)}</s></div>
+        <div class="card-acts">
+          <button class="add" data-add="${p.id}" type="button" aria-label="Add ${esc(p.name)} to cart" title="Add to cart">${I.cart}</button>
+          <a class="wa-ic" href="${waLink(productMsg(p))}" target="_blank" rel="noopener" aria-label="Order ${esc(p.name)} on WhatsApp" title="Order on WhatsApp">${WA_SVG}</a>
+        </div>
+      </div>
     </div>
   </article>`;
 }
@@ -339,11 +362,15 @@ document.addEventListener("click", e=>{
   else if(d.rm){ delete cart[d.rm]; saveCart(); renderCart(); }
 });
 $("#catBtn").addEventListener("click", e=>{ e.stopPropagation(); const w=$("#catWrap"); w.classList.toggle("open"); $("#catBtn").setAttribute("aria-expanded", w.classList.contains("open")); });
-$("#menuBtn").addEventListener("click", ()=>$("#navbar").classList.toggle("open"));
+const setMenu = on => { document.body.classList.toggle("menu-open", on); document.body.style.overflow = on ? "hidden" : ""; };
+$("#menuBtn").addEventListener("click", ()=>setMenu(true));
+$("#mnavClose").addEventListener("click", ()=>setMenu(false));
+$("#searchBtn").addEventListener("click", ()=>{ const h=$("#navbar"); h.classList.toggle("search-open"); if(h.classList.contains("search-open")) setTimeout(()=>$("#q").focus(),60); });
+$("#toTop").addEventListener("click", ()=>window.scrollTo({top:0,behavior:"smooth"}));
 $("#cartBtn").addEventListener("click", ()=> page==="cart" ? window.scrollTo({top:0,behavior:"smooth"}) : openCart());
 $("#closeCart").addEventListener("click", closeCart);
-$("#overlay").addEventListener("click", closeCart);
-document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeCart(); });
+$("#overlay").addEventListener("click", ()=>{ closeCart(); setMenu(false); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ closeCart(); setMenu(false); $("#navbar").classList.remove("search-open"); } });
 $("#searchForm").addEventListener("submit", e=>{
   e.preventDefault();
   try{ sessionStorage.setItem("lp_q", $("#q").value.trim()); sessionStorage.setItem("lp_qcat", $("#qcat").value); }catch(err){}
@@ -356,29 +383,51 @@ $("#newsForm").addEventListener("submit", e=>{ e.preventDefault(); toast("Subscr
 
 /* ---------- Home ---------- */
 function heroArt(){
-  return `<div class="hero-stage"><span class="glow"></span>
+  return `<div class="hero-stage"><span class="glow"></span><span class="ring"></span><span class="ring r2"></span>
     <img class="h-back" src="${IMG("macbook-pro-14")}" alt="" decoding="async">
     <img class="h-front" src="${IMG("hp-spectre-x360-14")}" alt="Laptop with a colourful display" fetchpriority="high" decoding="async">
-    <span class="floor"></span></div>`;
+    <div class="float-chip c1"><span class="ci">${I.shield}</span><span><b>Brand warranty</b>Sealed &amp; genuine</span></div>
+    <div class="float-chip c2"><span class="ci">${I.truck}</span><span><b>Free delivery</b>Pan-India, 3–6 days</span></div>
+    <div class="sale-ring"><div><small>UP TO</small><b>25<sup>%</sup></b><small>OFF</small></div></div>
+  </div>`;
 }
 function dealArt(){
   return `<div class="deal-stage"><svg viewBox="0 0 300 200" aria-hidden="true"><ellipse cx="150" cy="100" rx="128" ry="92" fill="none" stroke="#7b6bff" stroke-width="4" opacity=".9"/><ellipse cx="150" cy="100" rx="140" ry="98" fill="none" stroke="#4d7dff" stroke-width="1.5" opacity=".5"/></svg>
     <img src="${IMG("msi-raider-16-oled")}" alt="Gaming laptop deal" loading="lazy" decoding="async"></div>`;
 }
-function catTiles(el){
-  el.innerHTML = CATS.map(c=>`<a class="cat" href="shop.html#cat-${c.slug}"><img src="${IMG(c.img)}" alt="" loading="lazy" decoding="async"><b>${c.name}</b><small>${c.sub}</small></a>`).join("");
-  const step = () => el.querySelector(".cat").offsetWidth + 16;
-  $("#catNext") && $("#catNext").addEventListener("click", ()=>el.scrollBy({left:step(),behavior:"smooth"}));
-  $("#catPrev") && $("#catPrev").addEventListener("click", ()=>el.scrollBy({left:-step(),behavior:"smooth"}));
-  el.addEventListener("keydown", e=>{ if(e.key==="ArrowRight") el.scrollBy({left:step(),behavior:"smooth"}); if(e.key==="ArrowLeft") el.scrollBy({left:-step(),behavior:"smooth"}); });
+function startCountdown(){
+  if(!$("#cd-d")) return;
+  const end = new Date("2026-12-31T23:59:59+05:30").getTime();
+  const tick = () => {
+    let d = Math.max(0, end - Date.now());
+    const u = [86400000,3600000,60000,1000].map(x=>{ const v=Math.floor(d/x); d-=v*x; return v; });
+    ["cd-d","cd-h","cd-m","cd-s"].forEach((id,i)=>$("#"+id).textContent=String(u[i]).padStart(2,"0"));
+  };
+  tick(); setInterval(tick,1000);
 }
 if(page==="home"){
   $("#heroSvg").innerHTML = heroArt();
   $("#dealSvg").innerHTML = dealArt();
-  catTiles($("#cats"));
-  $("#brands").innerHTML = BRANDS.slice(0,6).map(b=>`<a class="brand" href="shop.html#brand-${slug(b)}">${b}</a>`).join("");
-  $("#grid").innerHTML = P.filter(p=>p.popular).map(card).join("");
+  const n = c => P.filter(p=>p.cat===c.name).length;
+  $("#cats").innerHTML = CATS.map((c,i)=>`<a class="cat" href="shop.html#cat-${c.slug}">
+      ${i===0 ? `<span><b>${c.name}</b><small>${c.sub}</small><span class="cnt">${n(c)} models</span></span>
+        <img src="${IMG(c.img)}" alt="" loading="lazy" decoding="async">
+        <span class="big-copy"><p>Thin, light and all-day battery. Built for people who work from anywhere.</p><span class="btn btn-sm" style="background:#fff;color:var(--ink)">Shop ${c.name} ${I.arrow}</span></span>`
+      : `<span><b>${c.name}</b><small>${c.sub}</small><span class="cnt">${n(c)} items</span></span><img src="${IMG(c.img)}" alt="" loading="lazy" decoding="async">`}
+      <span class="go">${I.arrow}</span></a>`).join("");
+  const brandLinks = BRANDS.map(b=>`<a href="shop.html#brand-${slug(b)}">${b}</a>`).join("");
+  $("#brands").innerHTML = brandLinks + brandLinks.replace(/<a /g,'<a aria-hidden="true" tabindex="-1" ');
+  const TABS = [["Popular",p=>p.popular],["Gaming",p=>p.cat==="Gaming Laptops"],["Ultrabooks",p=>p.cat==="Ultrabooks"],["Business",p=>p.cat==="Business Laptops"],["Student",p=>p.cat==="Student Laptops"],["2-in-1",p=>p.cat==="2-in-1 Laptops"]];
+  const showTab = i => {
+    $$("#popTabs .chip").forEach((b,j)=>{ b.classList.toggle("on", i===j); b.setAttribute("aria-selected", i===j); });
+    const g = $("#grid"), list = P.filter(TABS[i][1]).slice(0,5);
+    g.innerHTML = (list.length ? list : P.filter(p=>p.popular)).map(card).join("");
+  };
+  $("#popTabs").innerHTML = TABS.map(([l],i)=>`<button class="chip" type="button" role="tab" data-tab="${i}">${l}</button>`).join("");
+  $("#popTabs").addEventListener("click", e=>{ const b=e.target.closest("[data-tab]"); if(b) showTab(+b.dataset.tab); });
+  showTab(0);
   $("#accGrid").innerHTML = P.filter(p=>p.cat==="Accessories").slice(0,5).map(card).join("");
+  startCountdown();
 }
 
 /* ---------- Shop ---------- */
@@ -486,13 +535,7 @@ if(page==="product"){
 /* ---------- Deals ---------- */
 if(page==="deals"){
   $("#dealSvg").innerHTML = dealArt();
-  const end = new Date("2026-12-31T23:59:59+05:30").getTime();
-  const tick = () => {
-    let d = Math.max(0, end - Date.now());
-    const u = [86400000,3600000,60000,1000].map(x=>{ const v=Math.floor(d/x); d-=v*x; return v; });
-    ["cd-d","cd-h","cd-m","cd-s"].forEach((id,i)=>$("#"+id).textContent=String(u[i]).padStart(2,"0"));
-  };
-  tick(); setInterval(tick,1000);
+  startCountdown();
   $("#brandGrid").innerHTML = BRANDS.slice(0,6).map(b=>{
     const best = Math.max(...P.filter(p=>p.brand===b).map(p=>p.off));
     return `<a class="brand-tile" href="shop.html#brand-${slug(b)}"><b>${b}</b><small>Up to ${best}% off</small></a>`;
@@ -586,7 +629,7 @@ renderCart();
 /* ================= Motion: scroll reveal, card tilt, ripples ================= */
 (function(){
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const SEL = ".card,.cat,.why > div,.brand-tile,.offer,.ccard,.step,.value,.stats > div,.sec-head,.sec-title,.deal,.about-grid > *,.pd-media,.pd-info,.cart-list .row,.faq details";
+  const SEL = ".card,.cat,.why > div,.flow > div,.trust,.brand-tile,.offer,.ccard,.step,.value,.stats,.sec-head,.sec-center,.sec-title,.deal,.cta-band,.about-grid > *,.pd-media,.pd-info,.cart-list .row,.faq details,.toolbar";
 
   /* Scroll reveal, staggered per batch. New nodes (shop filters, wishlist, related) are picked up too. */
   if(!reduce && "IntersectionObserver" in window){
@@ -624,7 +667,7 @@ renderCart();
         const r = c.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
         c.classList.add("tilting");
-        c.style.transform = `perspective(900px) translateY(-6px) rotateX(${(-y*7).toFixed(2)}deg) rotateY(${(x*8).toFixed(2)}deg)`;
+        c.style.transform = `perspective(1000px) translateY(-8px) rotateX(${(-y*5).toFixed(2)}deg) rotateY(${(x*6).toFixed(2)}deg)`;
       });
     }, {passive:true});
     document.addEventListener("pointerout", e=>{
@@ -657,7 +700,8 @@ renderCart();
   /* Shadow under the sticky nav once the page scrolls */
   const nav = document.getElementById("navbar");
   if(nav){
-    const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 120);
+    const top = document.getElementById("toTop");
+    const onScroll = () => { nav.classList.toggle("scrolled", window.scrollY > 10); top && top.classList.toggle("show", window.scrollY > 700); };
     window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
   }
 })();
