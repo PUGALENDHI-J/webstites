@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
-Disallow: /404.html
+Disallow: /cart.html
+Disallow: /product.html
 
-Sitemap: https://pugalendhi-j.github.io/webstites/sitemap.xml
+Sitemap: https://www.laptoppro.in/sitemap.xml

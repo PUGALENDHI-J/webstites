@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Cart | LaptopPro</title>
+<!--SEO-->
+<meta name="description" content="Review your cart and send your order on WhatsApp.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.laptoppro.in/cart.html">
+<meta name="theme-color" content="#1d5bea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d5bea%22%2F%3E%3Crect%20x%3D%2216%22%20y%3D%2217%22%20width%3D%2232%22%20height%3D%2222%22%20rx%3D%223%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22M10%2045h44l-4%206H14z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<meta property="og:site_name" content="LaptopPro">
+<meta property="og:locale" content="en_IN">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your Cart | LaptopPro">
+<meta property="og:description" content="Review your cart and send your order on WhatsApp.">
+<meta property="og:url" content="https://www.laptoppro.in/cart.html">
+<meta property="og:image" content="https://www.laptoppro.in/assets/og/default.jpg">
+<meta property="og:image:secure_url" content="https://www.laptoppro.in/assets/og/default.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Your Cart | LaptopPro">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Your Cart | LaptopPro">
+<meta name="twitter:description" content="Review your cart and send your order on WhatsApp.">
+<meta name="twitter:image" content="https://www.laptoppro.in/assets/og/default.jpg">
+<!--/SEO-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="cart">
+<div id="site-header"></div>
+
+<div class="page-hero"><div class="wrap">
+  <div class="crumbs"><a href="index.html">Home</a><span>/</span><span id="crumbNow" style="opacity:1">Cart</span></div>
+  <h1>Shopping Cart</h1><p>Review your items, add delivery details and send your order on WhatsApp.</p>
+</div></div>
+<main><section><div class="wrap">
+  <div class="panel big-empty" id="cartEmpty" hidden>
+    <svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h8.8a1.5 1.5 0 0 0 1.5-1.1L21 7H6"/></svg>
+    <h2>Your cart is empty</h2><p class="muted">Browse our laptops and accessories and add something you like.</p>
+    <a class="btn btn-primary" href="shop.html">Start Shopping <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+  <div class="cart-layout" id="cartPage">
+    <div style="min-width:0">
+      <div class="panel cart-list" id="cartList"></div>
+      <div class="panel checkout">
+        <h3>Delivery Details</h3>
+        <form id="checkoutForm" class="form-grid">
+          <div class="field"><label for="oName">Full name</label><input id="oName" autocomplete="name" placeholder="Rahul Sharma"></div>
+          <div class="field"><label for="oPhone">Mobile number</label><input id="oPhone" inputmode="tel" autocomplete="tel" placeholder="98765 43210"></div>
+          <div class="field full"><label for="oAddr">Address</label><input id="oAddr" autocomplete="street-address" placeholder="House no., street, area, landmark"></div>
+          <div class="field"><label for="oCity">City / State</label><input id="oCity" autocomplete="address-level2" placeholder="Bhubaneswar, Odisha"></div>
+          <div class="field"><label for="oPin">Pincode</label><input id="oPin" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="751001"></div>
+          <div class="field full"><label>Preferred payment</label>
+            <div class="pay-opts">
+              <label><input type="radio" name="pay" id="payUpi" value="UPI" checked>UPI</label>
+              <label><input type="radio" name="pay" id="payCod" value="Cash on Delivery">Cash on Delivery</label>
+              <label><input type="radio" name="pay" id="payCard" value="Card">Card</label>
+              <label><input type="radio" name="pay" id="payBank" value="Bank Transfer">Bank Transfer</label>
+            </div></div>
+          <div class="field full"><label for="oNote">Order note (optional)</label><input id="oNote" placeholder="GST number, preferred delivery time, etc."></div>
+        </form>
+      </div>
+    </div>
+    <aside class="panel summary">
+      <h3>Order Summary</h3>
+      <div class="sum-row"><span>Subtotal</span><span id="sSub"></span></div>
+      <div class="sum-row"><span>Shipping</span><span id="sShip"></span></div>
+      <div class="sum-row total"><span>Total</span><span id="sTotal"></span></div>
+      <p class="muted" id="sNote" style="font-size:12px;margin:6px 0 14px"></p>
+      <a class="btn btn-wa" id="placeOrder" href="#" target="_blank" rel="noopener" style="width:100%;justify-content:center;padding:15px">Place Order on WhatsApp</a>
+      <p class="err" id="oErr" style="margin:8px 0 0"></p>
+      <p class="muted" style="font-size:11.5px;margin:8px 0 0">Your order and delivery details open in a WhatsApp chat with +91 97779 27779. Send the message and we'll confirm stock, final price and payment.</p>
+      <a class="link-blue" href="shop.html" style="margin-top:14px">Continue Shopping</a>
+    </aside>
+  </div>
+</div></section></main>
+<div id="site-footer"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>
