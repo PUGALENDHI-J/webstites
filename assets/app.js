@@ -1,4 +1,4 @@
-/* IT World — shared site script (data, header/footer, cart, WhatsApp ordering, page logic) */
+/* Sabari Global Technology — shared site script (data, header/footer, cart, WhatsApp ordering, page logic) */
 (function(){
 "use strict";
 const HOME = "index.html";
@@ -134,30 +134,30 @@ const P = [
   {id:24,name:"iBUYPOWER Pro Gaming PC",spec:'Core i7 | 32GB | 1TB | RTX 4070 + Monitor',price:174990,mrp:199990,rating:4.5,rev:37,cat:"Workstations",brand:"iBUYPOWER",img:"ibuypower-gaming-pc",
     specs:D("Intel Core i7-13700KF","NVIDIA GeForce RTX 4070 12GB","32GB DDR5 RGB","1TB NVMe SSD","Windows 11 Home",{Cooling:"Liquid cooled",Included:"Monitor, RGB keyboard and mouse"}),
     about:"A ready-to-play tower with a tempered-glass RGB case, plus a monitor, keyboard and mouse in the box."},
-  {id:25,name:"Gaming Desktop with Monitor",spec:'Core i7 | 16GB | 1TB | RTX 4060 Ti',price:109990,mrp:129990,rating:4.3,rev:52,cat:"Workstations",brand:"IT World",img:"gaming-desktop-asus-monitor",
+  {id:25,name:"Gaming Desktop with Monitor",spec:'Core i7 | 16GB | 1TB | RTX 4060 Ti',price:109990,mrp:129990,rating:4.3,rev:52,cat:"Workstations",brand:"Sabari Global",img:"gaming-desktop-asus-monitor",
     specs:D("Intel Core i7-13700F","NVIDIA GeForce RTX 4060 Ti 8GB","16GB DDR5","1TB NVMe SSD","Windows 11 Home",{Included:"Gaming monitor, keyboard and mouse"}),
     about:"A complete gaming setup in one purchase: a purple-lit glass tower, monitor and peripherals."},
   {id:26,name:"MSI Aegis Gaming Desktop",spec:'Core i7 | 32GB | 1TB | RTX 4070',price:159990,mrp:184990,rating:4.5,rev:29,cat:"Workstations",brand:"MSI",img:"msi-aegis-desktop",mult:1,
     specs:D("Intel Core i7-13700F","NVIDIA GeForce RTX 4070 12GB","32GB DDR5","1TB NVMe SSD","Windows 11 Home",{Form:"Compact tower"}),
     about:"A compact gaming tower with an aggressive design that fits easily on a desk next to your monitor."},
-  {id:27,name:"RGB Liquid-Cooled Gaming PC",spec:'Core i9 | 64GB | 2TB | RTX 4080',price:239990,mrp:274990,rating:4.6,rev:18,cat:"Workstations",brand:"IT World",img:"rgb-liquid-cooled-pc",
+  {id:27,name:"RGB Liquid-Cooled Gaming PC",spec:'Core i9 | 64GB | 2TB | RTX 4080',price:239990,mrp:274990,rating:4.6,rev:18,cat:"Workstations",brand:"Sabari Global",img:"rgb-liquid-cooled-pc",
     specs:D("Intel Core i9-14900K","NVIDIA GeForce RTX 4080 16GB","64GB DDR5 RGB","2TB NVMe SSD","Windows 11 Pro",{Cooling:"Custom liquid loop",Case:"Tempered glass, 3 RGB fans"}),
     about:"A showpiece build with a liquid-cooling loop and RGB fans, tuned for 4K gaming, streaming and rendering."},
 
   /* ---- accessories ---- */
-  {id:28,name:"Pearl White Wireless Headphones",spec:"Bluetooth 5.3 | 40 hr battery | Foldable",price:3499,mrp:5499,rating:4.3,rev:287,cat:"Accessories",brand:"IT World",img:"headphones-white",
+  {id:28,name:"Pearl White Wireless Headphones",spec:"Bluetooth 5.3 | 40 hr battery | Foldable",price:3499,mrp:5499,rating:4.3,rev:287,cat:"Accessories",brand:"Sabari Global",img:"headphones-white",
     specs:{Type:"On-ear wireless headphones",Connectivity:"Bluetooth 5.3, 3.5 mm cable included",Battery:"Up to 40 hours",Charging:"USB-C",Warranty:"1 year"},about:"Lightweight, foldable headphones with soft ear cushions for study, calls and travel."},
-  {id:29,name:"Studio Copper Over-Ear Headphones",spec:"Hi-Fi drivers | Wired + wireless | Premium build",price:12999,mrp:17999,rating:4.6,rev:121,cat:"Accessories",brand:"IT World",img:"headphones-copper",
+  {id:29,name:"Studio Copper Over-Ear Headphones",spec:"Hi-Fi drivers | Wired + wireless | Premium build",price:12999,mrp:17999,rating:4.6,rev:121,cat:"Accessories",brand:"Sabari Global",img:"headphones-copper",
     specs:{Type:"Over-ear studio headphones",Connectivity:"Bluetooth 5.2 and detachable cable",Battery:"Up to 30 hours",Drivers:"50 mm dynamic",Warranty:"1 year"},about:"Premium over-ear headphones with a copper-finish frame and deep, balanced sound."},
-  {id:30,name:"True Wireless Earbuds with Case",spec:"Bluetooth 5.3 | Charging case | Touch controls",price:1999,mrp:3499,rating:4.2,rev:640,cat:"Accessories",brand:"IT World",img:"earbuds",
+  {id:30,name:"True Wireless Earbuds with Case",spec:"Bluetooth 5.3 | Charging case | Touch controls",price:1999,mrp:3499,rating:4.2,rev:640,cat:"Accessories",brand:"Sabari Global",img:"earbuds",
     specs:{Type:"True wireless earbuds",Connectivity:"Bluetooth 5.3",Battery:"6 hours + 24 hours with case",Charging:"USB-C",Warranty:"1 year"},about:"Pocket-size earbuds with a charging case, clear calls and one-touch controls."},
-  {id:31,name:"Classic Smartwatch (Milanese Loop)",spec:'1.7" display | Heart-rate | Steel loop band',price:8999,mrp:12999,rating:4.4,rev:96,cat:"Accessories",brand:"IT World",img:"smartwatch-classic",
+  {id:31,name:"Classic Smartwatch (Milanese Loop)",spec:'1.7" display | Heart-rate | Steel loop band',price:8999,mrp:12999,rating:4.4,rev:96,cat:"Accessories",brand:"Sabari Global",img:"smartwatch-classic",
     specs:{Type:"Smartwatch",Display:'1.7" always-on',Sensors:"Heart rate, SpO2, sleep",Battery:"Up to 5 days",Warranty:"1 year"},about:"A classic square smartwatch with a magnetic steel loop band that dresses up or down."},
-  {id:32,name:"Sport Smartwatch",spec:'1.4" AMOLED | GPS | 5 ATM water resistant',price:5999,mrp:8999,rating:4.3,rev:214,cat:"Accessories",brand:"IT World",img:"smartwatch-sport",
+  {id:32,name:"Sport Smartwatch",spec:'1.4" AMOLED | GPS | 5 ATM water resistant',price:5999,mrp:8999,rating:4.3,rev:214,cat:"Accessories",brand:"Sabari Global",img:"smartwatch-sport",
     specs:{Type:"Sports smartwatch",Display:'1.4" AMOLED',Sensors:"GPS, heart rate, SpO2",Battery:"Up to 10 days",Warranty:"1 year"},about:"A round sports watch with a bright AMOLED screen, built-in GPS and over a week of battery."},
   {id:33,name:"Google Pixel 8 Pro Combo",spec:"Phone + Watch + Buds",price:119999,mrp:134999,rating:4.5,rev:58,cat:"Accessories",brand:"Google",img:"pixel-bundle",
     specs:{Type:"Phone, watch and earbuds bundle",Phone:"Google Pixel 8 Pro",Wearable:"Pixel Watch",Audio:"Pixel Buds",Warranty:"1 year"},about:"A matched set of phone, smartwatch and earbuds in Bay blue. Ask us on WhatsApp for current stock and colours."},
-  {id:34,name:"Gaming Monitor, Keyboard & Mouse Combo",spec:'24" 165Hz | Mechanical keyboard | RGB mouse',price:21999,mrp:28999,rating:4.4,rev:77,cat:"Accessories",brand:"IT World",img:"monitor-combo",
+  {id:34,name:"Gaming Monitor, Keyboard & Mouse Combo",spec:'24" 165Hz | Mechanical keyboard | RGB mouse',price:21999,mrp:28999,rating:4.4,rev:77,cat:"Accessories",brand:"Sabari Global",img:"monitor-combo",
     specs:{Type:"Desktop setup bundle",Monitor:'24" FHD, 165Hz',Keyboard:"Mechanical, backlit",Mouse:"RGB gaming mouse, 12,000 DPI",Warranty:"1 year"},about:"Everything you need to complete a desk setup: a fast monitor, mechanical keyboard and gaming mouse."},
 ];
 P.forEach(p => {
@@ -198,10 +198,10 @@ function header(){
       <span>${I.shield}100% genuine, sealed &amp; brand warranty</span>
       <span>${I.chat}Order on WhatsApp <b>${WA_SHOW}</b></span>
     </div>
-    <div class="links"><a href="#" data-wa="Hi IT World, I want to track my order. Order ID: ">Track Order</a><a href="contact.html">Help Center</a></div>
+    <div class="links"><a href="#" data-wa="Hi Sabari Global Technology, I want to track my order. Order ID: ">Track Order</a><a href="contact.html">Help Center</a></div>
   </div></div>
   <header class="site-head" id="navbar"><div class="wrap head-row">
-    <a href="${HOME}" class="logo" aria-label="IT World home">${mark}<span><b>IT <em>World</em></b><small>Power Your Potential</small></span></a>
+    <a href="${HOME}" class="logo" aria-label="Sabari Global Technology home">${mark}<span><b>Sabari <em>Global</em></b><small>Technology</small></span></a>
     <ul class="navlinks">
       <li><a href="${HOME}" class="${page==="home"?"active":""}">Home</a></li>
       <li class="cat-wrap" id="catWrap">
@@ -225,14 +225,14 @@ function header(){
       <button class="hicon" id="cartBtn" type="button" aria-label="Cart">${I.cart}<span class="lbl">Cart</span><span class="badge" id="cartCount">0</span></button>
       <button class="hicon menu-btn" id="menuBtn" type="button" aria-label="Open menu">${I.menu}</button>
     </div>
-    <a class="head-cta" href="#" data-wa="Hi IT World, I need help choosing a laptop.">${WA_SVG}<span>Talk to an expert</span></a>
+    <a class="head-cta" href="#" data-wa="Hi Sabari Global Technology, I need help choosing a laptop.">${WA_SVG}<span>Talk to an expert</span></a>
   </div></header>
   <nav class="mnav" id="mnav" aria-label="Menu">
     <div class="mnav-head"><a href="${HOME}" class="logo">${mark}<span><b>IT <em>World</em></b></span></a><button id="mnavClose" type="button" aria-label="Close menu">${I.close}</button></div>
     ${NAV.map(([k,l,h])=>`<a class="ml ${k===page?"active":""}" href="${h}">${l}${I.arrow.replace('class="ic"','class="ic" style="width:16px;height:16px;opacity:.4"')}</a>`).join("")}
     <h5>Categories</h5>
     <div class="mcats">${CATS.map(c=>`<a href="shop.html#cat-${c.slug}"><img src="${IMG(c.img)}" alt="" loading="lazy">${c.name}</a>`).join("")}</div>
-    <a class="btn btn-wa" href="#" data-wa="Hi IT World, I need help choosing a laptop.">${WA_SVG}Chat on WhatsApp</a>
+    <a class="btn btn-wa" href="#" data-wa="Hi Sabari Global Technology, I need help choosing a laptop.">${WA_SVG}Chat on WhatsApp</a>
   </nav>`;
 }
 function footer(){
@@ -245,7 +245,7 @@ function footer(){
     </div>
     <div class="foot-grid">
       <div>
-        <a href="${HOME}" class="logo"><span class="mark">${LOGO_SVG("#fff")}</span><span><b>IT <em>World</em></b><small>Power Your Potential</small></span></a>
+        <a href="${HOME}" class="logo"><span class="mark">${LOGO_SVG("#fff")}</span><span><b>Sabari <em>Global</em></b><small>Technology</small></span></a>
         <p>Your one-stop destination for premium laptops and gadgets. Quality, trust, and performance guaranteed.</p>
         <div class="social">
           <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ic" viewBox="0 0 24 24"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg></a>
@@ -256,21 +256,21 @@ function footer(){
         <div class="pay"><span>VISA</span><span>MasterCard</span><span>RuPay</span><span>UPI</span><span>GPay</span><span>PhonePe</span></div>
       </div>
       <div><h4>Quick Links</h4><ul><li><a href="${HOME}">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="deals.html#brands">Brands</a></li><li><a href="deals.html">Deals</a></li><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
-      <div><h4>Customer Service</h4><ul><li><a href="#" data-wa="Hi IT World, I want to track my order. Order ID: ">Track Order</a></li><li><a href="contact.html#faq">Shipping &amp; Delivery</a></li><li><a href="contact.html#faq">Returns &amp; Refunds</a></li><li><a href="contact.html#faq">Warranty</a></li><li><a href="contact.html#faq">FAQs</a></li><li><a href="contact.html">Help Center</a></li></ul></div>
+      <div><h4>Customer Service</h4><ul><li><a href="#" data-wa="Hi Sabari Global Technology, I want to track my order. Order ID: ">Track Order</a></li><li><a href="contact.html#faq">Shipping &amp; Delivery</a></li><li><a href="contact.html#faq">Returns &amp; Refunds</a></li><li><a href="contact.html#faq">Warranty</a></li><li><a href="contact.html#faq">FAQs</a></li><li><a href="contact.html">Help Center</a></li></ul></div>
       <div><h4>Shop by Category</h4><ul>${CATS.map(c=>`<li><a href="shop.html#cat-${c.slug}">${c.name}</a></li>`).join("")}</ul></div>
       <div><h4>Contact Us</h4><ul class="contact">
         <li>${I.chat}<span>WhatsApp orders:<br><b style="color:#fff;user-select:all">${WA_SHOW}</b></span></li>
         <li>${I.phone}<span style="user-select:all">${WA_SHOW}</span></li>
-        <li>${I.mail}<span>support@laptoppro.in</span></li>
-        <li><a class="btn btn-wa btn-sm" href="#" data-wa="Hi IT World, I'd like to order a gadget.">Chat on WhatsApp</a></li>
+        <li>${I.mail}<span>support@sabariglobaltechnology.com</span></li>
+        <li><a class="btn btn-wa btn-sm" href="#" data-wa="Hi Sabari Global Technology, I'd like to order a gadget.">Chat on WhatsApp</a></li>
       </ul></div>
       
     </div>
   </div>
-  <div class="copy"><div class="wrap"><span>© 2026 IT World. All Rights Reserved.</span><span>Privacy Policy &nbsp;|&nbsp; Terms &amp; Conditions</span></div></div>
+  <div class="copy"><div class="wrap"><span>© 2026 Sabari Global Technology. All Rights Reserved.</span><span>Privacy Policy &nbsp;|&nbsp; Terms &amp; Conditions</span></div></div>
   </footer>
   <button class="to-top" id="toTop" type="button" aria-label="Back to top">${I.arrow}</button>
-  <a class="wa-float" href="#" data-wa="Hi IT World, I'd like to order a gadget." aria-label="Order on WhatsApp">${WA_SVG}</a>
+  <a class="wa-float" href="#" data-wa="Hi Sabari Global Technology, I'd like to order a gadget." aria-label="Order on WhatsApp">${WA_SVG}</a>
   <div class="overlay" id="overlay"></div>
   <aside class="drawer" id="drawer" aria-label="Shopping cart">
     <div class="drawer-head"><h3>Your Cart (<span id="cartN">0</span>)</h3><button id="closeCart" type="button" aria-label="Close cart">${I.close}</button></div>
@@ -294,7 +294,7 @@ function footer(){
 
 /* ---------- Components ---------- */
 const stars = r => { const f=Math.floor(r), h=r-f>=.5; return "★".repeat(f)+(h?"⯪":"")+"☆".repeat(5-f-(h?1:0)); };
-const productMsg = (p,q=1) => `Hi IT World! I want to order:\n\n*${p.name}*\n${p.spec}\nQty: ${q}\nPrice: ${inr(p.price*q)}\nLink: ${absUrl("product-"+p.slug+".html")}\n\nPlease confirm availability and delivery details.`;
+const productMsg = (p,q=1) => `Hi Sabari Global Technology! I want to order:\n\n*${p.name}*\n${p.spec}\nQty: ${q}\nPrice: ${inr(p.price*q)}\nLink: ${absUrl("product-"+p.slug+".html")}\n\nPlease confirm availability and delivery details.`;
 const pUrl = p => "product-" + p.slug + ".html";
 const absUrl = u => { try{ return new URL(u, location.href).href; }catch(e){ return u; } };
 const newOrderId = () => "LP" + new Date().toISOString().slice(2,10).replace(/-/g,"") + "-" + Math.random().toString(36).slice(2,6).toUpperCase();
@@ -327,7 +327,7 @@ function card(p){
 /* ---------- Cart rendering ---------- */
 function orderMessage(details){
   const items = cartItems(), sub = cartTotal(), ship = sub >= FREE_SHIP || !sub ? 0 : SHIP_FEE;
-  let m = `Hi IT World! I'd like to place an order.\n*Order ID: ${orderId()}*\n\n` + items.map((i,n)=>`${n+1}. *${i.p.name}* (${i.p.spec})\n   Qty: ${i.q} × ${inr(i.p.price)} = ${inr(i.q*i.p.price)}\n   ${absUrl("product-"+i.p.slug+".html")}`).join("\n");
+  let m = `Hi Sabari Global Technology! I'd like to place an order.\n*Order ID: ${orderId()}*\n\n` + items.map((i,n)=>`${n+1}. *${i.p.name}* (${i.p.spec})\n   Qty: ${i.q} × ${inr(i.p.price)} = ${inr(i.q*i.p.price)}\n   ${absUrl("product-"+i.p.slug+".html")}`).join("\n");
   m += `\n\nSubtotal: ${inr(sub)}\nShipping: ${ship ? inr(ship) : "Free"}\n*Total: ${inr(sub+ship)}*`;
   if(details){
     m += `\n\n*Delivery details*\nName: ${details.name}\nPhone: ${details.phone}\nAddress: ${details.address}\nCity: ${details.city}\nPincode: ${details.pin}\nPayment: ${details.pay}`;
@@ -458,11 +458,13 @@ function initHero(){
         <div class="hs-acts">
           <a class="btn btn-primary" href="${pUrl(p)}">Shop Now ${I.arrow}</a>
           <button class="btn btn-outline" type="button" data-add="${p.id}">${I.cart}<span>Add to Cart</span></button>
-          <button class="hs-eye" type="button" data-qv="${p.id}" aria-label="Quick view ${esc(p.name)}" title="Quick view">${I.eye}</button>
         </div>
       </div>
-      <a class="hs-media" href="${pUrl(p)}" tabindex="-1" aria-hidden="true"><span class="hs-glow"></span><span class="hs-disc"></span>
-        <img src="${IMG(p.img)}" alt="" ${i?'':'fetchpriority="high"'} decoding="async"></a>
+      <div class="hs-visual">
+        <a class="hs-media" href="${pUrl(p)}" tabindex="-1" aria-hidden="true"><span class="hs-glow"></span><span class="hs-disc"></span>
+          <img src="${IMG(p.img)}" alt="" ${i?'':'fetchpriority="high"'} decoding="async"></a>
+        <button class="hs-eye" type="button" data-qv="${p.id}" aria-label="Quick view ${esc(p.name)}">${I.eye}<span>Quick view</span></button>
+      </div>
     </div>`;
   }).join("");
   $("#hsThumbs").innerHTML = SLIDES.map((p,i)=>`<button class="hs-thumb${i?"":" on"}" type="button" role="tab" aria-selected="${!i}" aria-label="${esc(p.name)}" data-go="${i}">
@@ -608,7 +610,7 @@ if(page==="product"){
   function show(){
     const p = P.find(x=>x.slug===(document.body.dataset.product || location.hash.slice(1))) || P[0];
     let qty = 1;
-    document.title = p.name + " | IT World";
+    document.title = p.name + " | Sabari Global Technology";
     const cat = CATS.find(c=>c.name===p.cat);
     $("#pdCrumbs").innerHTML = `<a href="${HOME}">Home</a><span>/</span><a href="shop.html">Shop</a><span>/</span><a href="shop.html#cat-${cat.slug}">${p.cat}</a><span>/</span>${esc(p.name)}`;
     const hl = Object.entries(p.specs).slice(0,4).map(([k,v])=>`<li>${I.check}<span><b>${k}:</b> ${esc(v)}</span></li>`).join("");
@@ -632,7 +634,7 @@ if(page==="product"){
         <div class="pin-msg" id="pinMsg"></div>
       </div>`;
     $("#specBody").innerHTML = `<table class="spec-table"><tbody>${Object.entries(p.specs).map(([k,v])=>`<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join("")}<tr><th>Brand</th><td>${p.brand}</td></tr><tr><th>Category</th><td>${p.cat}</td></tr></tbody></table>`;
-    $("#descBody").innerHTML = `<div class="prose"><p>${esc(p.about)}</p><p>Every product from IT World is brand new, sealed and covered by the official manufacturer warranty. Message us on WhatsApp to confirm stock, ask for the latest price or request a GST invoice for your business.</p></div>`;
+    $("#descBody").innerHTML = `<div class="prose"><p>${esc(p.about)}</p><p>Every product from Sabari Global Technology is brand new, sealed and covered by the official manufacturer warranty. Message us on WhatsApp to confirm stock, ask for the latest price or request a GST invoice for your business.</p></div>`;
     $("#warBody").innerHTML = `<div class="prose"><p><b>Warranty:</b> ${esc(p.specs.Warranty || "1 year manufacturer warranty")} (onsite or carry-in, as per brand policy).</p><p><b>Returns:</b> 7-day replacement for manufacturing defects or damage in transit. Keep the original box and invoice.</p><p><b>Extended warranty:</b> available on request for most laptops. Ask us on WhatsApp.</p></div>`;
     const setQ = n => { qty = Math.max(1, Math.min(10, n)); $("#qVal").textContent = qty; $("#pdWa").href = waLink(productMsg(p,qty)); };
     $("#qDec").onclick = () => setQ(qty-1); $("#qInc").onclick = () => setQ(qty+1);
@@ -672,7 +674,7 @@ if(page==="contact"){
   const f = $("#contactForm"), send = $("#cSend");
   const build = () => {
     const v = id => $("#"+id).value.trim();
-    send.href = waLink(`Hi IT World!\n\nName: ${v("cName")}\nPhone: ${v("cPhone")}\nTopic: ${v("cTopic")}\n\n${v("cMsg")}`);
+    send.href = waLink(`Hi Sabari Global Technology!\n\nName: ${v("cName")}\nPhone: ${v("cPhone")}\nTopic: ${v("cTopic")}\n\n${v("cMsg")}`);
   };
   f.addEventListener("input", build); build();
   send.addEventListener("click", e=>{

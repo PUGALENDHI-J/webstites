@@ -3,4 +3,4 @@ Allow: /
 Disallow: /cart.html
 Disallow: /product.html
 
-Sitemap: https://www.laptoppro.in/sitemap.xml
+Sitemap: https://sabariglobaltechnology.com/sitemap.xml

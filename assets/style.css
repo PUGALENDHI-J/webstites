@@ -1,5 +1,5 @@
 /* =====================================================================
-   LaptopPro — design system
+   Sabari Global Technology — design system
    Premium tech retail: ink + electric indigo, soft depth, generous rhythm
    ===================================================================== */
 :root{
@@ -1130,3 +1130,20 @@ input[type=range]{width:100%;accent-color:var(--brand)}
 @media (max-width:760px){
   .hs-slide::before{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 9%,#fff) 0 38%,transparent 38%)}
 }
+
+/* Hero quick-view: labelled pill on the product image, clear of the buy buttons */
+.hs-slide::before{background:linear-gradient(90deg,transparent 47%,color-mix(in srgb,var(--acc) 9%,#fff) 47%)}
+.hs-visual{position:relative;min-width:0}
+.hs-eye{position:absolute;z-index:2;top:6%;right:4%;width:auto;height:auto;display:inline-flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink);font-size:13px;font-weight:700;box-shadow:0 10px 24px -12px rgba(15,23,42,.35);opacity:0;transform:translateY(-8px);transition:opacity .35s var(--ease),transform .35s var(--ease),background .2s,color .2s,border-color .2s}
+.hs-eye .ic{width:18px;height:18px;color:var(--acc);transition:color .2s}
+.hs-slide.on .hs-eye{opacity:1;transform:none;transition-delay:.35s}
+.hs-eye:hover{background:var(--ink);color:#fff;border-color:var(--ink);transform:translateY(-2px)}
+.hs-eye:hover .ic{color:#fff}
+.hs-eye:focus-visible{outline:3px solid rgba(29,91,234,.4);outline-offset:2px}
+@media (max-width:760px){
+  .hs-slide::before{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 9%,#fff) 0 42%,transparent 42%)}
+  .hs-visual{order:-1}
+  .hs-media{order:0}
+  .hs-eye{top:8px;right:6px;padding:8px 12px 8px 10px;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){ .hs-eye{opacity:1;transform:none} }
