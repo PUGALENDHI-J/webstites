@@ -34,6 +34,12 @@ const I = {
   pin:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
   filter:'<svg class="ic" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg>',
   eye:'<svg class="ic" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  laptop:'<svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="10" rx="1.5"/><path d="M2 19h20l-2-4H4z"/></svg>',
+  desktop:'<svg class="ic" viewBox="0 0 24 24"><rect x="2" y="4" width="13" height="10" rx="1.5"/><path d="M8.5 14v4M5 18h7"/><rect x="17.5" y="4" width="4.5" height="14" rx="1"/><path d="M19.7 7v.1"/></svg>',
+  printer:'<svg class="ic" viewBox="0 0 24 24"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7zM17.5 11h.1"/></svg>',
+  router:'<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 17h.1M10.5 17h.1M17 14V9M14 7a4.2 4.2 0 0 1 6 0M11.8 4.6a7.4 7.4 0 0 1 10.4 0"/></svg>',
+  refresh:'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="7.5" width="14" height="8.5" rx="1.5"/><path d="M3 19.5h18M8 4.5a8 8 0 0 1 8 0M16 2.2v2.6h-2.6"/></svg>',
+  wrench:'<svg class="ic" viewBox="0 0 24 24"><path d="M14.5 6.5a4.5 4.5 0 0 1 5.8-1.6l-2.9 2.9 1.8 1.8 2.6-2.6a4.5 4.5 0 0 1-6 5.6L8 20.4a2 2 0 0 1-2.9-2.9l7.8-7.8a4.5 4.5 0 0 1 1.6-3.2z"/></svg>',
   swap:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>',
 };
 const WA_SVG = '<svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.6-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>';
@@ -50,7 +56,7 @@ const CATS = [
   {name:"Business Laptops", sub:"Power & Productivity", img:"lenovo-thinkpad-x1-carbon"},
   {name:"2-in-1 Laptops", sub:"Versatile & Flexible", img:"dell-inspiron-2-in-1"},
   {name:"Student Laptops", sub:"Study Smart", img:"acer-aspire-lite-15"},
-  {name:"Workstations", sub:"Built for Professionals", img:"dell-precision-3680"},
+  {name:"Desktops", sub:"Gaming PCs & Workstations", img:"dell-precision-3680"},
   {name:"Accessories", sub:"Complete Your Setup", img:"headphones-copper"},
 ];
 CATS.forEach(c => c.slug = slug(c.name));
@@ -93,7 +99,7 @@ const P = [
   {id:11,name:"ASUS Vivobook Flip 14",spec:'14.0" Touch | 8GB | 512GB SSD',price:54990,mrp:64990,rating:4.2,rev:93,cat:"2-in-1 Laptops",brand:"ASUS",img:"asus-vivobook-flip-14",
     specs:S("Intel Core i5-1335U","Intel Iris Xe",'14" FHD touch, 360° hinge',"8GB DDR4","512GB SSD","Windows 11 Home","1.5 kg","Up to 9 hours"),
     about:"A budget-friendly 2-in-1 with a touchscreen and 360° hinge, handy for notes, reading and video calls."},
-  {id:12,name:"Dell Precision 3680 Tower",spec:'Core i9 | 32GB | 1TB SSD | RTX A2000',price:189990,mrp:219990,rating:4.6,rev:21,cat:"Workstations",brand:"Dell",img:"dell-precision-3680",
+  {id:12,name:"Dell Precision 3680 Tower",spec:'Core i9 | 32GB | 1TB SSD | RTX A2000',price:189990,mrp:219990,rating:4.6,rev:21,cat:"Desktops",brand:"Dell",img:"dell-precision-3680",
     specs:D("Intel Core i9-14900K","NVIDIA RTX A2000 12GB","32GB DDR5","1TB NVMe SSD","Windows 11 Pro",{Display:"Monitor and peripherals shown with the tower"}),
     about:"An ISV-certified desktop workstation for CAD, rendering, simulation and heavy video work."},
   {id:13,name:"Acer Aspire Lite 15",spec:'15.6" | 8GB | 512GB SSD',price:34990,mrp:44990,rating:4.1,rev:402,cat:"Student Laptops",brand:"Acer",img:"acer-aspire-lite-15",
@@ -131,16 +137,16 @@ const P = [
     about:"A custom-configurable gaming laptop for buyers who want to choose their own memory and storage."},
 
   /* ---- desktops & workstations ---- */
-  {id:24,name:"iBUYPOWER Pro Gaming PC",spec:'Core i7 | 32GB | 1TB | RTX 4070 + Monitor',price:174990,mrp:199990,rating:4.5,rev:37,cat:"Workstations",brand:"iBUYPOWER",img:"ibuypower-gaming-pc",
+  {id:24,name:"iBUYPOWER Pro Gaming PC",spec:'Core i7 | 32GB | 1TB | RTX 4070 + Monitor',price:174990,mrp:199990,rating:4.5,rev:37,cat:"Desktops",brand:"iBUYPOWER",img:"ibuypower-gaming-pc",
     specs:D("Intel Core i7-13700KF","NVIDIA GeForce RTX 4070 12GB","32GB DDR5 RGB","1TB NVMe SSD","Windows 11 Home",{Cooling:"Liquid cooled",Included:"Monitor, RGB keyboard and mouse"}),
     about:"A ready-to-play tower with a tempered-glass RGB case, plus a monitor, keyboard and mouse in the box."},
-  {id:25,name:"Gaming Desktop with Monitor",spec:'Core i7 | 16GB | 1TB | RTX 4060 Ti',price:109990,mrp:129990,rating:4.3,rev:52,cat:"Workstations",brand:"Sabari Global",img:"gaming-desktop-asus-monitor",
+  {id:25,name:"Gaming Desktop with Monitor",spec:'Core i7 | 16GB | 1TB | RTX 4060 Ti',price:109990,mrp:129990,rating:4.3,rev:52,cat:"Desktops",brand:"Sabari Global",img:"gaming-desktop-asus-monitor",
     specs:D("Intel Core i7-13700F","NVIDIA GeForce RTX 4060 Ti 8GB","16GB DDR5","1TB NVMe SSD","Windows 11 Home",{Included:"Gaming monitor, keyboard and mouse"}),
     about:"A complete gaming setup in one purchase: a purple-lit glass tower, monitor and peripherals."},
-  {id:26,name:"MSI Aegis Gaming Desktop",spec:'Core i7 | 32GB | 1TB | RTX 4070',price:159990,mrp:184990,rating:4.5,rev:29,cat:"Workstations",brand:"MSI",img:"msi-aegis-desktop",mult:1,
+  {id:26,name:"MSI Aegis Gaming Desktop",spec:'Core i7 | 32GB | 1TB | RTX 4070',price:159990,mrp:184990,rating:4.5,rev:29,cat:"Desktops",brand:"MSI",img:"msi-aegis-desktop",mult:1,
     specs:D("Intel Core i7-13700F","NVIDIA GeForce RTX 4070 12GB","32GB DDR5","1TB NVMe SSD","Windows 11 Home",{Form:"Compact tower"}),
     about:"A compact gaming tower with an aggressive design that fits easily on a desk next to your monitor."},
-  {id:27,name:"RGB Liquid-Cooled Gaming PC",spec:'Core i9 | 64GB | 2TB | RTX 4080',price:239990,mrp:274990,rating:4.6,rev:18,cat:"Workstations",brand:"Sabari Global",img:"rgb-liquid-cooled-pc",
+  {id:27,name:"RGB Liquid-Cooled Gaming PC",spec:'Core i9 | 64GB | 2TB | RTX 4080',price:239990,mrp:274990,rating:4.6,rev:18,cat:"Desktops",brand:"Sabari Global",img:"rgb-liquid-cooled-pc",
     specs:D("Intel Core i9-14900K","NVIDIA GeForce RTX 4080 16GB","64GB DDR5 RGB","2TB NVMe SSD","Windows 11 Pro",{Cooling:"Custom liquid loop",Case:"Tempered glass, 3 RGB fans"}),
     about:"A showpiece build with a liquid-cooling loop and RGB fans, tuned for 4K gaming, streaming and rendering."},
 
@@ -164,6 +170,16 @@ P.forEach(p => {
   p.slug = slug(p.name);
   p.off = Math.round((1 - p.price / p.mrp) * 100);
 });
+/* ---------- Main site sections, in menu order ----------
+   Sections with "cats" list products from P above. The others are enquiry pages (no catalogue yet). */
+const DEPTS = [
+  {key:"laptops", name:"Laptops", sub:"New laptops for work, study & gaming", url:"laptops.html", img:"dell-xps-13-plus", cats:["Ultrabooks","Gaming Laptops","Business Laptops","2-in-1 Laptops","Student Laptops"]},
+  {key:"desktops", name:"Desktops", sub:"Gaming PCs & workstations", url:"desktops.html", img:"dell-precision-3680", cats:["Desktops"]},
+  {key:"printers", name:"Printers", sub:"Home, office & billing", url:"printers.html", icon:"printer"},
+  {key:"networking", name:"Networking Products", sub:"Routers, switches & cabling", url:"networking-products.html", icon:"router"},
+  {key:"refurbished", name:"Refurbished Laptops", sub:"Pre-owned, for a smaller budget", url:"refurbished-laptops.html", icon:"refresh"},
+  {key:"service", name:"Service Enquiry", sub:"Repairs, upgrades & setup", url:"service-enquiry.html", icon:"wrench"},
+];
 const BRANDS = ["Dell","HP","Lenovo","ASUS","Acer","MSI","Apple"];
 const byId = id => P.find(p => p.id == id);
 
@@ -180,12 +196,12 @@ const cartTotal = () => cartItems().reduce((s,i) => s + i.q * i.p.price, 0);
 
 /* ---------- Shared layout ---------- */
 const page = document.body.dataset.page || "home";
-const NAV = [
-  ["home","Home",HOME],
-  ["shop","Laptops","shop.html"],
+const dept = document.body.dataset.dept || "";
+const here = dept || page;
+const NAV = [["home","Home",HOME], ...DEPTS.map(d=>[d.key,d.name,d.url])];
+const MORE = [
   ["accessories","Accessories","shop.html#cat-accessories"],
   ["deals","Deals","deals.html"],
-  ["business","Business Store","shop.html#cat-business-laptops"],
   ["about","About Us","about.html"],
   ["contact","Contact Us","contact.html"],
 ];
@@ -195,27 +211,15 @@ function header(){
   <div class="topbar"><div class="wrap">
     <div class="tb-msg">
       <span>${I.truck}<b>Free shipping</b> on orders over ${inr(FREE_SHIP)}</span>
-      <span>${I.shield}100% genuine, sealed &amp; brand warranty</span>
+      <span>${I.shield}100% genuine products</span>
       <span>${I.chat}Order on WhatsApp <b>${WA_SHOW}</b></span>
     </div>
     <div class="links"><a href="#" data-wa="Hi Sabari Global Technology, I want to track my order. Order ID: ">Track Order</a><a href="contact.html">Help Center</a></div>
   </div></div>
   <header class="site-head" id="navbar"><div class="wrap head-row">
     <a href="${HOME}" class="logo" aria-label="Sabari Global Technology home">${mark}<span><b>Sabari <em>Global</em></b><small>Technology</small></span></a>
-    <ul class="navlinks">
-      <li><a href="${HOME}" class="${page==="home"?"active":""}">Home</a></li>
-      <li class="cat-wrap" id="catWrap">
-        <button class="cat-btn" id="catBtn" type="button" aria-expanded="false">Categories ${I.chev}</button>
-        <div class="cat-menu">${CATS.map(c=>`<a class="cm" href="shop.html#cat-${c.slug}"><img src="${IMG(c.img)}" alt="" loading="lazy"><span>${c.name}<small>${c.sub}</small></span></a>`).join("")}<a class="cm all" href="shop.html">Browse all products ${I.arrow}</a></div>
-      </li>
-      <li><a href="shop.html" class="${page==="shop"?"active":""}">Shop</a></li>
-      <li><a href="deals.html" class="${page==="deals"?"active":""}">Deals</a></li>
-      <li class="opt-l"><a href="shop.html#cat-business-laptops">Business</a></li>
-      <li><a href="about.html" class="${page==="about"?"active":""}">About</a></li>
-      <li><a href="contact.html" class="${page==="contact"?"active":""}">Contact</a></li>
-    </ul>
     <form class="search" id="searchForm" role="search">
-      <input id="q" type="search" placeholder="Search laptops..." aria-label="Search">
+      <input id="q" type="search" placeholder="Search products..." aria-label="Search">
       <select id="qcat" aria-label="Category"><option value="all">All</option>${CATS.map(c=>`<option value="${c.slug}">${c.name}</option>`).join("")}</select>
       <button type="submit" aria-label="Search">${I.search}</button>
     </form>
@@ -226,11 +230,17 @@ function header(){
       <button class="hicon menu-btn" id="menuBtn" type="button" aria-label="Open menu">${I.menu}</button>
     </div>
     <a class="head-cta" href="#" data-wa="Hi Sabari Global Technology, I need help choosing a laptop.">${WA_SVG}<span>Talk to an expert</span></a>
-  </div></header>
+  </div>
+  <nav class="head-nav" aria-label="Main"><div class="wrap">
+    <ul class="navlinks">${NAV.map(([k,l,h])=>`<li><a href="${h}"${k===here?' class="active" aria-current="page"':""}>${l}</a></li>`).join("")}</ul>
+    <ul class="navlinks more">${MORE.map(([k,l,h])=>`<li><a href="${h}"${k===here?' class="active" aria-current="page"':""}>${l}</a></li>`).join("")}</ul>
+  </div></nav></header>
   <nav class="mnav" id="mnav" aria-label="Menu">
-    <div class="mnav-head"><a href="${HOME}" class="logo">${mark}<span><b>IT <em>World</em></b></span></a><button id="mnavClose" type="button" aria-label="Close menu">${I.close}</button></div>
-    ${NAV.map(([k,l,h])=>`<a class="ml ${k===page?"active":""}" href="${h}">${l}${I.arrow.replace('class="ic"','class="ic" style="width:16px;height:16px;opacity:.4"')}</a>`).join("")}
-    <h5>Categories</h5>
+    <div class="mnav-head"><a href="${HOME}" class="logo">${mark}<span><b>Sabari <em>Global</em></b><small>Technology</small></span></a><button id="mnavClose" type="button" aria-label="Close menu">${I.close}</button></div>
+    ${NAV.map(([k,l,h])=>`<a class="ml ${k===here?"active":""}" href="${h}">${l}${I.arrow.replace('class="ic"','class="ic" style="width:16px;height:16px;opacity:.4"')}</a>`).join("")}
+    <h5>More</h5>
+    ${MORE.map(([k,l,h])=>`<a class="ml ${k===here?"active":""}" href="${h}">${l}${I.arrow.replace('class="ic"','class="ic" style="width:16px;height:16px;opacity:.4"')}</a>`).join("")}
+    <h5>Browse by type</h5>
     <div class="mcats">${CATS.map(c=>`<a href="shop.html#cat-${c.slug}"><img src="${IMG(c.img)}" alt="" loading="lazy">${c.name}</a>`).join("")}</div>
     <a class="btn btn-wa" href="#" data-wa="Hi Sabari Global Technology, I need help choosing a laptop.">${WA_SVG}Chat on WhatsApp</a>
   </nav>`;
@@ -255,9 +265,9 @@ function footer(){
         </div>
         <div class="pay"><span>VISA</span><span>MasterCard</span><span>RuPay</span><span>UPI</span><span>GPay</span><span>PhonePe</span></div>
       </div>
-      <div><h4>Quick Links</h4><ul><li><a href="${HOME}">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="deals.html#brands">Brands</a></li><li><a href="deals.html">Deals</a></li><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+      <div><h4>Quick Links</h4><ul><li><a href="${HOME}">Home</a></li><li><a href="shop.html">All Products</a></li><li><a href="shop.html#cat-accessories">Accessories</a></li><li><a href="deals.html#brands">Brands</a></li><li><a href="deals.html">Deals</a></li><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
       <div><h4>Customer Service</h4><ul><li><a href="#" data-wa="Hi Sabari Global Technology, I want to track my order. Order ID: ">Track Order</a></li><li><a href="contact.html#faq">Shipping &amp; Delivery</a></li><li><a href="contact.html#faq">Returns &amp; Refunds</a></li><li><a href="contact.html#faq">Warranty</a></li><li><a href="contact.html#faq">FAQs</a></li><li><a href="contact.html">Help Center</a></li></ul></div>
-      <div><h4>Shop by Category</h4><ul>${CATS.map(c=>`<li><a href="shop.html#cat-${c.slug}">${c.name}</a></li>`).join("")}</ul></div>
+      <div><h4>Products &amp; Services</h4><ul>${DEPTS.map(d=>`<li><a href="${d.url}">${d.name}</a></li>`).join("")}</ul></div>
       <div><h4>Contact Us</h4><ul class="contact">
         <li>${I.chat}<span>WhatsApp orders:<br><b style="color:#fff;user-select:all">${WA_SHOW}</b></span></li>
         <li>${I.phone}<span style="user-select:all">${WA_SHOW}</span></li>
@@ -362,7 +372,7 @@ $("#site-footer").innerHTML = footer();
 
 document.addEventListener("click", e=>{
   const t = e.target.closest("[data-add],[data-wish],[data-inc],[data-dec],[data-rm]");
-  if(!t){ if(!e.target.closest("#catWrap")) $("#catWrap").classList.remove("open"); return; }
+  if(!t) return;
   const d = t.dataset;
   if(d.add) addToCart(d.add);
   else if(d.wish){ const id=+d.wish; wish = wish.includes(id) ? wish.filter(x=>x!==id) : [...wish,id]; store.set("lp_wish",wish); $$(`[data-wish="${id}"]`).forEach(b=>b.classList.toggle("on",wish.includes(id))); renderCart(); toast(wish.includes(id)?"Saved to wishlist":"Removed from wishlist"); if(page==="shop") document.dispatchEvent(new Event("lp:wish")); }
@@ -370,7 +380,6 @@ document.addEventListener("click", e=>{
   else if(d.dec){ cart[d.dec]--; if(cart[d.dec]<=0) delete cart[d.dec]; saveCart(); renderCart(); }
   else if(d.rm){ delete cart[d.rm]; saveCart(); renderCart(); }
 });
-$("#catBtn").addEventListener("click", e=>{ e.stopPropagation(); const w=$("#catWrap"); w.classList.toggle("open"); $("#catBtn").setAttribute("aria-expanded", w.classList.contains("open")); });
 const setMenu = on => { document.body.classList.toggle("menu-open", on); document.body.style.overflow = on ? "hidden" : ""; };
 $("#menuBtn").addEventListener("click", ()=>setMenu(true));
 $("#mnavClose").addEventListener("click", ()=>setMenu(false));
@@ -383,7 +392,7 @@ document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ closeCart(); set
 $("#searchForm").addEventListener("submit", e=>{
   e.preventDefault();
   try{ sessionStorage.setItem("lp_q", $("#q").value.trim()); sessionStorage.setItem("lp_qcat", $("#qcat").value); }catch(err){}
-  if(page==="shop"){ location.hash = "search"; document.dispatchEvent(new Event("lp:search")); }
+  if(page==="shop" && !dept){ location.hash = "search"; document.dispatchEvent(new Event("lp:search")); }
   else location.href = "shop.html#search";
 });
 $("#newsForm").addEventListener("submit", e=>{ e.preventDefault(); toast("Subscribed! Watch your inbox for deals."); $("#newsEmail").value=""; });
@@ -529,13 +538,13 @@ if(page==="home"){
       return `<a class="bud" href="shop.html#${max?"under-"+max:"cat-"+(ub?ub.slug:"")}"><small>${who}</small><b>${label}</b><span>${max?n+" products":n+" ultrabooks"}</span><em>Shop now ${I.arrow}</em><img src="${IMG(img)}" alt="" loading="lazy" decoding="async"></a>`;
     }).join("");
   }
-  const n = c => P.filter(p=>p.cat===c.name).length;
-  $("#cats").innerHTML = CATS.map((c,i)=>`<a class="cat" href="shop.html#cat-${c.slug}">
-      ${i===0 ? `<span><b>${c.name}</b><small>${c.sub}</small><span class="cnt">${n(c)} models</span></span>
-        <img src="${IMG(c.img)}" alt="" loading="lazy" decoding="async">
-        <span class="big-copy"><p>Thin, light and all-day battery. Built for people who work from anywhere.</p><span class="btn btn-sm" style="background:#fff;color:var(--ink)">Shop ${c.name} ${I.arrow}</span></span>`
-      : `<span><b>${c.name}</b><small>${c.sub}</small><span class="cnt">${n(c)} items</span></span><img src="${IMG(c.img)}" alt="" loading="lazy" decoding="async">`}
-      <span class="go">${I.arrow}</span></a>`).join("");
+  $("#cats").innerHTML = DEPTS.map((d,i)=>{
+    const n = d.cats ? P.filter(p=>d.cats.includes(p.cat)).length + " models" : d.key==="service" ? "Book on WhatsApp" : "Ask for price";
+    const art = d.img ? `<img src="${IMG(d.img)}" alt="" loading="lazy" decoding="async">` : `<span class="cat-art" aria-hidden="true">${I[d.icon]}</span>`;
+    return `<a class="cat" href="${d.url}"><span><b>${d.name}</b><small>${d.sub}</small><span class="cnt">${n}</span></span>${art}
+      ${i===0 ? `<span class="big-copy"><span class="btn btn-sm" style="background:#fff;color:var(--ink)">Shop laptops ${I.arrow}</span></span>` : ""}
+      <span class="go">${I.arrow}</span></a>`;
+  }).join("");
   const brandLinks = BRANDS.map(b=>`<a href="shop.html#brand-${slug(b)}">${b}</a>`).join("");
   $("#brands").innerHTML = brandLinks + brandLinks.replace(/<a /g,'<a aria-hidden="true" tabindex="-1" ');
   const TABS = [["Popular",p=>p.popular],["Gaming",p=>p.cat==="Gaming Laptops"],["Ultrabooks",p=>p.cat==="Ultrabooks"],["Business",p=>p.cat==="Business Laptops"],["Student",p=>p.cat==="Student Laptops"],["2-in-1",p=>p.cat==="2-in-1 Laptops"]];
@@ -553,11 +562,15 @@ if(page==="home"){
 
 /* ---------- Shop ---------- */
 if(page==="shop"){
-  const maxPrice = Math.max(...P.map(p=>p.price));
-  const brands = [...new Set(P.map(p=>p.brand))].sort();
+  const D0 = DEPTS.find(d=>d.key===dept && d.cats);             /* laptops.html / desktops.html show one section only */
+  const LIST = D0 ? P.filter(p=>D0.cats.includes(p.cat)) : P;
+  const LCATS = D0 ? CATS.filter(c=>D0.cats.includes(c.name)) : CATS;
+  const maxPrice = Math.max(...LIST.map(p=>p.price));
+  const brands = [...new Set(LIST.map(p=>p.brand))].sort();
   let F = {cats:new Set(), brands:new Set(), max:maxPrice, q:"", sort:"popular", wish:false, deals:false};
-  const count = fn => P.filter(fn).length;
-  $("#fCats").innerHTML = CATS.map(c=>`<label class="opt"><span><input type="checkbox" value="${c.name}" data-f="cat">${c.name}</span><small>${count(p=>p.cat===c.name)}</small></label>`).join("");
+  const count = fn => LIST.filter(fn).length;
+  $("#fCats").parentNode.hidden = LCATS.length < 2;
+  $("#fCats").innerHTML = LCATS.map(c=>`<label class="opt"><span><input type="checkbox" value="${c.name}" data-f="cat">${c.name}</span><small>${count(p=>p.cat===c.name)}</small></label>`).join("");
   $("#fBrands").innerHTML = brands.map(b=>`<label class="opt"><span><input type="checkbox" value="${b}" data-f="brand">${b}</span><small>${count(p=>p.brand===b)}</small></label>`).join("");
   const range = $("#fPrice"); range.max = maxPrice; range.value = maxPrice; range.step = 1000;
   const syncInputs = () => {
@@ -567,9 +580,9 @@ if(page==="shop"){
     $("#sort").value = F.sort;
   };
   function fromHash(){
-    const h = decodeURIComponent(location.hash.slice(1));
+    const h = decodeURIComponent(location.hash.slice(1)).replace("cat-workstations","cat-desktops");
     F = {cats:new Set(), brands:new Set(), max:maxPrice, q:"", sort:F.sort, wish:false, deals:false};
-    if(h.startsWith("cat-")){ const c = CATS.find(c=>c.slug===h.slice(4)); if(c) F.cats.add(c.name); }
+    if(h.startsWith("cat-")){ const c = LCATS.find(c=>c.slug===h.slice(4)); if(c) F.cats.add(c.name); }
     else if(h.startsWith("brand-")){ const b = brands.find(b=>slug(b)===h.slice(6)); if(b) F.brands.add(b); }
     else if(/^under-\d+$/.test(h)) F.max = Math.min(maxPrice, +h.slice(6));
     else if(h==="wishlist") F.wish = true;
@@ -579,13 +592,13 @@ if(page==="shop"){
   }
   function render(){
     const q = F.q.toLowerCase();
-    let list = P.filter(p =>
+    let list = LIST.filter(p =>
       (!F.cats.size || F.cats.has(p.cat)) && (!F.brands.size || F.brands.has(p.brand)) && p.price <= F.max &&
       (!F.wish || wish.includes(p.id)) && (!F.deals || p.off >= 15) &&
       (!q || (p.name+" "+p.brand+" "+p.cat+" "+p.spec).toLowerCase().includes(q)));
     const sorters = {popular:(a,b)=>(b.popular||0)-(a.popular||0)||b.rev-a.rev, low:(a,b)=>a.price-b.price, high:(a,b)=>b.price-a.price, discount:(a,b)=>b.off-a.off, rating:(a,b)=>b.rating-a.rating};
     list.sort(sorters[F.sort]);
-    const title = F.wish ? "My Wishlist" : F.deals ? "Top Deals" : F.q ? `Results for “${F.q}”` : F.cats.size===1 && !F.brands.size ? [...F.cats][0] : F.brands.size===1 && !F.cats.size ? [...F.brands][0]+" Products" : "All Products";
+    const title = F.wish ? "My Wishlist" : F.deals ? "Top Deals" : F.q ? `Results for “${F.q}”` : F.cats.size===1 && !F.brands.size ? [...F.cats][0] : F.brands.size===1 && !F.cats.size ? [...F.brands][0]+" Products" : D0 ? D0.name : "All Products";
     $("#shopTitle").textContent = title; $("#crumbNow").textContent = title;
     $("#resCount").textContent = `${list.length} product${list.length===1?"":"s"}`;
     const tags = [...F.cats, ...F.brands, ...(F.max<maxPrice?["Under "+inr(F.max)]:[]), ...(F.q?[`“${F.q}”`]:[]), ...(F.wish?["Wishlist"]:[]), ...(F.deals?["15%+ off"]:[])];
@@ -684,6 +697,22 @@ if(page==="contact"){
   });
   f.addEventListener("submit", e=>e.preventDefault());
 }
+
+/* ---------- Enquiry forms (printers, networking, refurbished, service) ----------
+   Every field with a data-label goes into the WhatsApp message. */
+$$("form[data-enquiry]").forEach(f=>{
+  const send = $("[data-send]", f), err = $(".err", f), fields = $$("[data-label]", f);
+  const build = () => { send.href = waLink(`Hi Sabari Global Technology!\n\n*${f.dataset.enquiry}*\n` + fields.filter(i=>i.value.trim()).map(i=>`${i.dataset.label}: ${i.value.trim()}`).join("\n")); };
+  const check = () => {
+    const bad = fields.filter(i => i.required && (i.type==="tel" ? !/^[6-9]\d{9}$/.test(i.value.replace(/\D/g,"").slice(-10)) : !i.value.trim()));
+    err.textContent = bad.length ? "Please add: " + bad.map(i=>i.type==="tel" ? "10-digit mobile number" : i.dataset.label.toLowerCase()).join(", ") + "." : "";
+    if(bad.length) bad[0].focus();
+    return !bad.length;
+  };
+  f.addEventListener("input", build); build();
+  send.addEventListener("click", e=>{ build(); if(!check()) e.preventDefault(); });
+  f.addEventListener("submit", e=>{ e.preventDefault(); send.click(); });
+});
 
 /* ---------- Cart page ---------- */
 function renderCartPage(){

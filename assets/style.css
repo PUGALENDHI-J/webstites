@@ -1147,3 +1147,34 @@ input[type=range]{width:100%;accent-color:var(--brand)}
   .hs-eye{top:8px;right:6px;padding:8px 12px 8px 10px;font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){ .hs-eye{opacity:1;transform:none} }
+
+/* ---------- Main menu row: Home, Laptops, Desktops, Printers, Networking, Refurbished, Service ---------- */
+.head-nav{border-top:1px solid var(--line)}
+.head-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:50px}
+.head-nav .navlinks:first-child{margin-left:-13px}
+.head-nav .more a{font-weight:500;color:var(--muted);padding-inline:10px}
+.head-nav .more a:hover{color:var(--brand)}
+.head-nav .more a.active{color:#fff}
+.head-row .search{max-width:640px;margin-inline:auto}
+@media (min-width:981px){.sidebar,.pd-media,.summary{top:calc(var(--head-h) + 71px)} html{scroll-padding-top:150px}}
+@media (max-width:1240px){.head-nav .more{display:none}}
+@media (max-width:980px){.head-nav{display:none} .head-row .search{max-width:none;margin-inline:0}}
+
+/* ---------- Home section tiles (six) ---------- */
+.cat .cat-art{position:absolute;right:14px;bottom:10px;z-index:-1;color:var(--brand);opacity:.8;transition:transform .6s var(--ease)}
+.cat .cat-art .ic{width:88px;height:88px;stroke-width:1.1}
+.cat:hover .cat-art{transform:scale(1.08) translate(-4px,-4px)}
+@media (min-width:1141px){.bento .cat:nth-child(6){grid-column:span 2}}
+@media (max-width:760px){.bento .cat:nth-child(6){grid-column:1/-1} .cat .cat-art{right:8px;bottom:6px} .cat .cat-art .ic{width:42px;height:42px;stroke-width:1.4}}
+@media (min-width:761px) and (max-width:1140px){.bento .cat:nth-child(6){grid-column:1/-1}}
+
+/* ---------- Enquiry pages ---------- */
+.enq-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.enq-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.enq-grid .ccard span:not(.ic-c){flex:1}
+.enq-grid .ccard .link-blue{margin-top:8px;align-self:flex-start}
+.enq-list{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+.enq-list li{display:flex;gap:10px;font-size:14.5px;color:var(--ink-3)}
+.enq-list .ic{width:18px;height:18px;flex:none;margin-top:3px;color:var(--brand)}
+@media (max-width:980px){.enq-grid,.enq-grid.four{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.enq-grid,.enq-grid.four{grid-template-columns:1fr}}
