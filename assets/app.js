@@ -39,6 +39,7 @@ const I = {
   printer:'<svg class="ic" viewBox="0 0 24 24"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7zM17.5 11h.1"/></svg>',
   router:'<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 17h.1M10.5 17h.1M17 14V9M14 7a4.2 4.2 0 0 1 6 0M11.8 4.6a7.4 7.4 0 0 1 10.4 0"/></svg>',
   refresh:'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="7.5" width="14" height="8.5" rx="1.5"/><path d="M3 19.5h18M8 4.5a8 8 0 0 1 8 0M16 2.2v2.6h-2.6"/></svg>',
+  tag:'<svg class="ic" viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><path d="M7.5 7.5h.1"/></svg>',
   wrench:'<svg class="ic" viewBox="0 0 24 24"><path d="M14.5 6.5a4.5 4.5 0 0 1 5.8-1.6l-2.9 2.9 1.8 1.8 2.6-2.6a4.5 4.5 0 0 1-6 5.6L8 20.4a2 2 0 0 1-2.9-2.9l7.8-7.8a4.5 4.5 0 0 1 1.6-3.2z"/></svg>',
   swap:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>',
 };
@@ -178,6 +179,7 @@ const DEPTS = [
   {key:"printers", name:"Printers", sub:"Home, office & billing", url:"printers.html", icon:"printer"},
   {key:"networking", name:"Networking Products", sub:"Routers, switches & cabling", url:"networking-products.html", icon:"router"},
   {key:"refurbished", name:"Refurbished Laptops", sub:"Pre-owned, for a smaller budget", url:"refurbished-laptops.html", icon:"refresh"},
+  {key:"sales", name:"Sales Enquiry", sub:"Prices, stock & bulk orders", url:"sales-enquiry.html", icon:"tag"},
   {key:"service", name:"Service Enquiry", sub:"Repairs, upgrades & setup", url:"service-enquiry.html", icon:"wrench"},
 ];
 const BRANDS = ["Dell","HP","Lenovo","ASUS","Acer","MSI","Apple"];
@@ -199,12 +201,17 @@ const page = document.body.dataset.page || "home";
 const dept = document.body.dataset.dept || "";
 const here = dept || page;
 const NAV = [["home","Home",HOME], ...DEPTS.map(d=>[d.key,d.name,d.url])];
+/* Sales and Service are shown as buttons in the desktop header, and as links in the phone menu */
+const ENQ = DEPTS.filter(d=>d.key==="sales" || d.key==="service");
+const enqBtns = () => ENQ.map(d=>`<a class="enq-btn ${d.key}${d.key===here?" active":""}" href="${d.url}"${d.key===here?' aria-current="page"':""}>${I[d.icon]}<span>${d.name}</span></a>`).join("");
 const MORE = [
+  ["shop","Shop","shop.html"],
   ["accessories","Accessories","shop.html#cat-accessories"],
   ["deals","Deals","deals.html"],
   ["about","About Us","about.html"],
   ["contact","Contact Us","contact.html"],
 ];
+const navLi = ([k,l,h]) => `<li class="n-${k}"><a href="${h}"${k===here?' class="active" aria-current="page"':""}>${l}</a></li>`;
 function header(){
   const mark = `<span class="mark">${LOGO_SVG("#fff")}</span>`;
   return `
@@ -229,12 +236,19 @@ function header(){
       <button class="hicon" id="cartBtn" type="button" aria-label="Cart">${I.cart}<span class="lbl">Cart</span><span class="badge" id="cartCount">0</span></button>
       <button class="hicon menu-btn" id="menuBtn" type="button" aria-label="Open menu">${I.menu}</button>
     </div>
-    <a class="head-cta" href="#" data-wa="Hi Sabari Global Technology, I need help choosing a laptop.">${WA_SVG}<span>Talk to an expert</span></a>
+    <div class="enq-btns">${enqBtns()}</div>
   </div>
   <nav class="head-nav" aria-label="Main"><div class="wrap">
-    <ul class="navlinks">${NAV.map(([k,l,h])=>`<li><a href="${h}"${k===here?' class="active" aria-current="page"':""}>${l}</a></li>`).join("")}</ul>
-    <ul class="navlinks more">${MORE.map(([k,l,h])=>`<li><a href="${h}"${k===here?' class="active" aria-current="page"':""}>${l}</a></li>`).join("")}</ul>
+    <ul class="navlinks">
+      <li class="cat-wrap" id="catWrap">
+        <button class="cat-btn" id="catBtn" type="button" aria-expanded="false" aria-controls="catMenu">${I.menu}Categories ${I.chev}</button>
+        <div class="cat-menu" id="catMenu">${CATS.map(c=>`<a class="cm" href="shop.html#cat-${c.slug}"><img src="${IMG(c.img)}" alt="" loading="lazy"><span>${c.name}<small>${c.sub}</small></span></a>`).join("")}<a class="cm all" href="shop.html">Browse all products ${I.arrow}</a></div>
+      </li>
+      ${NAV.filter(([k])=>!ENQ.some(d=>d.key===k)).map(navLi).join("")}
+    </ul>
+    <ul class="navlinks more">${MORE.filter(([k])=>k!=="accessories").map(navLi).join("")}</ul>
   </div></nav></header>
+  <div class="enq-bar"><div class="wrap">${enqBtns()}</div></div>
   <nav class="mnav" id="mnav" aria-label="Menu">
     <div class="mnav-head"><a href="${HOME}" class="logo">${mark}<span><b>Sabari <em>Global</em></b><small>Technology</small></span></a><button id="mnavClose" type="button" aria-label="Close menu">${I.close}</button></div>
     ${NAV.map(([k,l,h])=>`<a class="ml ${k===here?"active":""}" href="${h}">${l}${I.arrow.replace('class="ic"','class="ic" style="width:16px;height:16px;opacity:.4"')}</a>`).join("")}
@@ -372,7 +386,7 @@ $("#site-footer").innerHTML = footer();
 
 document.addEventListener("click", e=>{
   const t = e.target.closest("[data-add],[data-wish],[data-inc],[data-dec],[data-rm]");
-  if(!t) return;
+  if(!t){ if(!e.target.closest("#catWrap") || e.target.closest(".cat-menu a")) setCats(false); return; }
   const d = t.dataset;
   if(d.add) addToCart(d.add);
   else if(d.wish){ const id=+d.wish; wish = wish.includes(id) ? wish.filter(x=>x!==id) : [...wish,id]; store.set("lp_wish",wish); $$(`[data-wish="${id}"]`).forEach(b=>b.classList.toggle("on",wish.includes(id))); renderCart(); toast(wish.includes(id)?"Saved to wishlist":"Removed from wishlist"); if(page==="shop") document.dispatchEvent(new Event("lp:wish")); }
@@ -380,6 +394,8 @@ document.addEventListener("click", e=>{
   else if(d.dec){ cart[d.dec]--; if(cart[d.dec]<=0) delete cart[d.dec]; saveCart(); renderCart(); }
   else if(d.rm){ delete cart[d.rm]; saveCart(); renderCart(); }
 });
+const setCats = on => { $("#catWrap").classList.toggle("open", on); $("#catBtn").setAttribute("aria-expanded", on); };
+$("#catBtn").addEventListener("click", ()=>setCats(!$("#catWrap").classList.contains("open")));
 const setMenu = on => { document.body.classList.toggle("menu-open", on); document.body.style.overflow = on ? "hidden" : ""; };
 $("#menuBtn").addEventListener("click", ()=>setMenu(true));
 $("#mnavClose").addEventListener("click", ()=>setMenu(false));
@@ -388,7 +404,7 @@ $("#toTop").addEventListener("click", ()=>window.scrollTo({top:0,behavior:"smoot
 $("#cartBtn").addEventListener("click", ()=> page==="cart" ? window.scrollTo({top:0,behavior:"smooth"}) : openCart());
 $("#closeCart").addEventListener("click", closeCart);
 $("#overlay").addEventListener("click", ()=>{ closeCart(); setMenu(false); });
-document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ closeCart(); setMenu(false); $("#navbar").classList.remove("search-open"); } });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ setCats(false); closeCart(); setMenu(false); $("#navbar").classList.remove("search-open"); } });
 $("#searchForm").addEventListener("submit", e=>{
   e.preventDefault();
   try{ sessionStorage.setItem("lp_q", $("#q").value.trim()); sessionStorage.setItem("lp_qcat", $("#qcat").value); }catch(err){}
@@ -539,7 +555,7 @@ if(page==="home"){
     }).join("");
   }
   $("#cats").innerHTML = DEPTS.map((d,i)=>{
-    const n = d.cats ? P.filter(p=>d.cats.includes(p.cat)).length + " models" : d.key==="service" ? "Book on WhatsApp" : "Ask for price";
+    const n = d.cats ? P.filter(p=>d.cats.includes(p.cat)).length + " models" : ENQ.includes(d) ? "Open form" : "Ask for price";
     const art = d.img ? `<img src="${IMG(d.img)}" alt="" loading="lazy" decoding="async">` : `<span class="cat-art" aria-hidden="true">${I[d.icon]}</span>`;
     return `<a class="cat" href="${d.url}"><span><b>${d.name}</b><small>${d.sub}</small><span class="cnt">${n}</span></span>${art}
       ${i===0 ? `<span class="big-copy"><span class="btn btn-sm" style="background:#fff;color:var(--ink)">Shop laptops ${I.arrow}</span></span>` : ""}
