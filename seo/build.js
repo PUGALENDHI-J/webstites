@@ -13,7 +13,7 @@
 const fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, "..");
 const SITE_URL = (process.env.SITE_URL || "https://sabariglobaltechnology.com").replace(/\/+$/, "");   // <- put your real domain here
-const WA = "919777927779", WA_SHOW = "+91 97779 27779", NAME = "Sabari Global Technology";
+const WA = "919777927779", WA_SHOW = "+91 97779 27779", WA2 = "917200181945", WA2_SHOW = "+91 72001 81945", NAME = "Sabari Global Technology";
 const { P, CATS } = require("./data.js")();
 const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
 const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -27,18 +27,18 @@ const PAGES = {
   "desktops.html": {t:"Desktops – Gaming PCs & Workstations | Sabari Global Technology", d:"Shop gaming PCs and professional desktop workstations. Compare specs and prices and order on WhatsApp " + WA_SHOW + ".", img:"default"},
   "printers.html": {t:"Printers – Ink Tank, Laser, All-in-One & Billing | Sabari Global Technology", d:"Ask for ink tank, laser, all-in-one, photo and billing printers for home and office. Get models and prices on WhatsApp " + WA_SHOW + ".", img:"default"},
   "networking-products.html": {t:"Networking Products – Routers, Switches & Cables | Sabari Global Technology", d:"Ask for Wi-Fi routers, access points, switches, LAN cables and adapters for home and office. Get models and prices on WhatsApp " + WA_SHOW + ".", img:"default"},
-  "refurbished-laptops.html": {t:"Refurbished Laptops | Sabari Global Technology", d:"Refurbished laptops for study, office and gaming on a smaller budget. Check today's stock, condition and price on WhatsApp " + WA_SHOW + ".", img:"default"},
+  "refurbished-laptops.html": {t:"Refurbished Laptops | Sabari Global Technology", d:"Refurbished Dell, HP, Lenovo, ASUS, Acer, MSI and Apple laptops for study, office and gaming. Compare specs and prices, then confirm stock and condition on WhatsApp " + WA_SHOW + ".", img:"default"},
   "sales-enquiry.html": {t:"Sales Enquiry – Prices, Stock & Bulk Quotes | Sabari Global Technology", d:"Send a sales enquiry for laptops, desktops, printers, networking products or refurbished laptops. Get prices and quotes on WhatsApp " + WA_SHOW + ".", img:"default"},
   "service-enquiry.html": {t:"Service Enquiry – Laptop, Desktop & Printer | Sabari Global Technology", d:"Send a service enquiry for a laptop, desktop, printer or network. Share the problem on WhatsApp " + WA_SHOW + " and we'll reply with the next step.", img:"default"},
   "deals.html":   {t:"Laptop Deals & Offers – Up to 30% Off | Sabari Global Technology", d:"Year-end laptop sale: up to 30% off on Dell, HP, Lenovo, ASUS, Acer and MSI. Student offers, gaming deals and business bulk pricing.", img:"default"},
   "about.html":   {t:"About Sabari Global Technology | Genuine Laptops with Personal WhatsApp Support", d:"Sabari Global Technology sells genuine, sealed laptops and gadgets with official brand warranty. Chat with a real person on WhatsApp to choose the right laptop.", img:"default"},
-  "contact.html": {t:"Contact Sabari Global Technology | WhatsApp " + WA_SHOW, d:"Questions about a laptop, an order or a warranty? Message Sabari Global Technology on WhatsApp " + WA_SHOW + " or email support@sabariglobaltechnology.com.", img:"default"},
+  "contact.html": {t:"Contact Sabari Global Technology | WhatsApp " + WA_SHOW, d:"Questions about a laptop, an order or a warranty? Message Sabari Global Technology on WhatsApp " + WA_SHOW + " or " + WA2_SHOW + ", or email support@sabariglobaltechnology.com.", img:"default"},
   "cart.html":    {t:"Your Cart | Sabari Global Technology", d:"Review your cart and send your order on WhatsApp.", img:"default", noindex:true},
   "product.html": {t:"Product Details | Sabari Global Technology", d:"Laptop specifications, price and WhatsApp ordering.", img:"default", noindex:true},
 };
 const ogImg = slug => fs.existsSync(path.join(ROOT, "assets/og", slug + ".jpg")) ? "assets/og/" + slug + ".jpg" : "assets/og/default.jpg";
 
-function seoBlock({title, desc, url, image, type="website", noindex=false, extra="", price}) {
+function seoBlock({title, desc, url, image, type="website", noindex=false, extra="", price, refurb=false}) {
   const L = [
     `<meta name="description" content="${esc(desc)}">`,
     `<meta name="robots" content="${noindex ? "noindex, follow" : "index, follow, max-image-preview:large"}">`,
@@ -62,7 +62,7 @@ function seoBlock({title, desc, url, image, type="website", noindex=false, extra
     `<meta name="twitter:description" content="${esc(desc)}">`,
     `<meta name="twitter:image" content="${esc(image)}">`,
   ];
-  if (price) L.push(`<meta property="product:price:amount" content="${price}">`, `<meta property="product:price:currency" content="INR">`, `<meta property="product:availability" content="in stock">`);
+  if (price) L.push(`<meta property="product:price:amount" content="${price}">`, `<meta property="product:price:currency" content="INR">`, refurb ? `<meta property="product:condition" content="refurbished">` : `<meta property="product:availability" content="in stock">`);
   return "<!--SEO-->\n" + L.join("\n") + (extra ? "\n" + extra : "") + "\n<!--/SEO-->";
 }
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
@@ -84,7 +84,7 @@ for (const [file, m] of Object.entries(PAGES)) {
   if (file === "index.html") {
     extra = [
       ld({"@context":"https://schema.org","@type":"WebSite",name:NAME,url:SITE_URL+"/",potentialAction:{"@type":"SearchAction",target:SITE_URL+"/shop.html#search",}}),
-      ld({"@context":"https://schema.org","@type":"Store",name:NAME,url:SITE_URL+"/",image:abs("assets/og/home.jpg"),telephone:"+"+WA,email:"support@sabariglobaltechnology.com",priceRange:"₹₹",areaServed:"IN",sameAs:["https://wa.me/"+WA]}),
+      ld({"@context":"https://schema.org","@type":"Store",name:NAME,url:SITE_URL+"/",image:abs("assets/og/home.jpg"),telephone:"+"+WA,email:"support@sabariglobaltechnology.com",priceRange:"₹₹",areaServed:"IN",sameAs:["https://wa.me/"+WA,"https://wa.me/"+WA2]}),
     ].join("\n");
   }
   const block = seoBlock({title:m.t, desc:m.d, url, image:abs("assets/og/"+m.img+".jpg"), noindex:m.noindex, extra});
@@ -99,13 +99,13 @@ for (const p of P) {
   const file = `product-${p.slug}.html`, url = abs(file);
   const title = `${p.name} – ${inr(p.price)} | ${NAME}`;
   const keySpecs = Object.values(p.specs).slice(0,4).join(", ");
-  const desc = `${p.name}: ${p.spec}. Price ${inr(p.price)} (MRP ${inr(p.mrp)}, ${p.off}% off). ${keySpecs}. Genuine product with warranty. Order on WhatsApp ${WA_SHOW}.`.slice(0, 300);
-  const image = abs(ogImg(p.slug));
+  const desc = `${p.name}: ${p.spec}. Price ${inr(p.price)} (${p.refurb?"new":"MRP"} ${inr(p.mrp)}, ${p.off}% ${p.refurb?"less":"off"}). ${keySpecs}. ${p.refurb?"Pre-owned; ask for unit condition and warranty.":"Genuine product with warranty."} Order on WhatsApp ${WA_SHOW}.`.slice(0, 300);
+  const image = abs(ogImg(p.og || p.slug));
   const product = {"@context":"https://schema.org","@type":"Product",name:p.name,image:[image, abs("assets/img/"+p.img+".webp")],description:p.about,sku:"LP-"+p.slug,brand:{"@type":"Brand",name:p.brand},category:p.cat,
-    aggregateRating:{"@type":"AggregateRating",ratingValue:p.rating,reviewCount:p.rev},
-    offers:{"@type":"Offer",url,priceCurrency:"INR",price:p.price,priceValidUntil:"2027-03-31",itemCondition:"https://schema.org/NewCondition",availability:"https://schema.org/InStock",seller:{"@type":"Organization",name:NAME}}};
+    ...(p.refurb ? {} : {aggregateRating:{"@type":"AggregateRating",ratingValue:p.rating,reviewCount:p.rev}}),
+    offers:{"@type":"Offer",url,priceCurrency:"INR",price:p.price,priceValidUntil:"2027-03-31",itemCondition:"https://schema.org/"+(p.refurb?"Refurbished":"New")+"Condition",...(p.refurb?{}:{availability:"https://schema.org/InStock"}),seller:{"@type":"Organization",name:NAME}}};
   const crumbs = {"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[["Home",SITE_URL+"/"],["Shop",abs("shop.html")],[p.cat,abs("shop.html#cat-"+p.cat.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""))],[p.name,url]].map(([n,u],i)=>({"@type":"ListItem",position:i+1,name:n,item:u}))};
-  const block = seoBlock({title, desc, url, image, type:"product", price:p.price, extra: ld(product) + "\n" + ld(crumbs)});
+  const block = seoBlock({title, desc, url, image, type:"product", price:p.price, refurb:!!p.refurb, extra: ld(product) + "\n" + ld(crumbs)});
   let html = inject(tpl, {title, block}).replace('<body data-page="product">', `<body data-page="product" data-product="${p.slug}">`);
   // visible-to-crawlers fallback content (replaced by the live page once JS runs)
   html = html.replace('<div class="pd" id="pd"></div>', `<div class="pd" id="pd"><noscript><h1>${esc(p.name)}</h1><p>${esc(p.spec)} — ${inr(p.price)}. ${esc(p.about)}</p><p>Order on WhatsApp ${WA_SHOW}.</p></noscript></div>`);

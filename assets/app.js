@@ -2,9 +2,11 @@
 (function(){
 "use strict";
 const HOME = "index.html";
+/* WA receives every cart order and enquiry form. WA2 is the second WhatsApp number shown beside it. */
 const WA = "919777927779", WA_SHOW = "+91 97779 27779";
+const WA2 = "917200181945", WA2_SHOW = "+91 72001 81945";
 const FREE_SHIP = 4999, SHIP_FEE = 149;
-const waLink = t => "https://wa.me/" + WA + "?text=" + encodeURIComponent(t);
+const waLink = (t, num=WA) => "https://wa.me/" + num + "?text=" + encodeURIComponent(t);
 const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
@@ -57,6 +59,7 @@ const CATS = [
   {name:"Business Laptops", sub:"Power & Productivity", img:"lenovo-thinkpad-x1-carbon"},
   {name:"2-in-1 Laptops", sub:"Versatile & Flexible", img:"dell-inspiron-2-in-1"},
   {name:"Student Laptops", sub:"Study Smart", img:"acer-aspire-lite-15"},
+  {name:"Refurbished Laptops", sub:"Pre-owned, Lower Price", img:"dell-latitude-5440"},
   {name:"Desktops", sub:"Gaming PCs & Workstations", img:"dell-precision-3680"},
   {name:"Accessories", sub:"Complete Your Setup", img:"headphones-copper"},
 ];
@@ -167,6 +170,27 @@ const P = [
   {id:34,name:"Gaming Monitor, Keyboard & Mouse Combo",spec:'24" 165Hz | Mechanical keyboard | RGB mouse',price:21999,mrp:28999,rating:4.4,rev:77,cat:"Accessories",brand:"Sabari Global",img:"monitor-combo",
     specs:{Type:"Desktop setup bundle",Monitor:'24" FHD, 165Hz',Keyboard:"Mechanical, backlit",Mouse:"RGB gaming mouse, 12,000 DPI",Warranty:"1 year"},about:"Everything you need to complete a desk setup: a fast monitor, mechanical keyboard and gaming mouse."},
 ];
+/* ---------- Refurbished laptops ----------
+   [id, id of the same model in the list above, refurbished price]. Photo and specs come from that model and its
+   new price is shown crossed out. EXAMPLE STOCK AND PRICES: edit, add or delete lines to match your real units,
+   then run: node seo/build.js */
+[
+  [101, 10, 44990],  /* Dell Latitude 5440 */
+  [102,  4, 72990],  /* Lenovo ThinkPad X1 Carbon */
+  [103,  8, 26990],  /* Lenovo IdeaPad Slim 3 */
+  [104, 13, 21990],  /* Acer Aspire Lite 15 */
+  [105, 15, 42990],  /* Dell Inspiron 14 2-in-1 */
+  [106, 11, 32990],  /* ASUS Vivobook Flip 14 */
+  [107,  2, 74990],  /* Dell XPS 13 Plus */
+  [108,  1, 69990],  /* Apple MacBook Air M3 */
+  [109,  9, 43990],  /* HP Victus 15 */
+  [110,  7, 57990],  /* MSI Katana 15 */
+].forEach(([id, from, price]) => {
+  const b = P.find(x => x.id === from);
+  P.push({...b, id, price, mrp:b.price, name:"Refurbished "+b.name, cat:"Refurbished Laptops", refurb:1, popular:0, rating:0, rev:0, og:slug(b.name),
+    specs:{Condition:"Refurbished (pre-owned)", ...b.specs, Battery:"Ask us for this unit's battery health", Warranty:"Ask us for the warranty on this unit"},
+    about:"A pre-owned "+b.name+" at a lower price than new. Ask us on WhatsApp for photos, cosmetic condition and battery health of the exact unit before you pay."});
+});
 P.forEach(p => {
   p.slug = slug(p.name);
   p.off = Math.round((1 - p.price / p.mrp) * 100);
@@ -178,11 +202,12 @@ const DEPTS = [
   {key:"desktops", name:"Desktops", sub:"Gaming PCs & workstations", url:"desktops.html", img:"dell-precision-3680", cats:["Desktops"]},
   {key:"printers", name:"Printers", sub:"Home, office & billing", url:"printers.html", icon:"printer"},
   {key:"networking", name:"Networking Products", sub:"Routers, switches & cabling", url:"networking-products.html", icon:"router"},
-  {key:"refurbished", name:"Refurbished Laptops", sub:"Pre-owned, for a smaller budget", url:"refurbished-laptops.html", icon:"refresh"},
+  {key:"refurbished", name:"Refurbished Laptops", sub:"Pre-owned, for a smaller budget", url:"refurbished-laptops.html", icon:"refresh", cats:["Refurbished Laptops"]},
   {key:"sales", name:"Sales Enquiry", sub:"Prices, stock & bulk orders", url:"sales-enquiry.html", icon:"tag"},
   {key:"service", name:"Service Enquiry", sub:"Repairs, upgrades & setup", url:"service-enquiry.html", icon:"wrench"},
 ];
 const BRANDS = ["Dell","HP","Lenovo","ASUS","Acer","MSI","Apple"];
+const NEW = P.filter(p => !p.refurb);   /* offers and "up to x% off" claims use new products only */
 const byId = id => P.find(p => p.id == id);
 
 /* ---------- Storage ---------- */
@@ -212,6 +237,7 @@ const MORE = [
   ["contact","Contact Us","contact.html"],
 ];
 const navLi = ([k,l,h]) => `<li class="n-${k}"><a href="${h}"${k===here?' class="active" aria-current="page"':""}>${l}</a></li>`;
+const waNums = sep => [[WA,WA_SHOW],[WA2,WA2_SHOW]].map(([n,s])=>`<a class="wa-num" href="#" data-wa-num="${n}" data-wa="Hi Sabari Global Technology, I'd like to order a gadget.">${s}</a>`).join(sep);
 function header(){
   const mark = `<span class="mark">${LOGO_SVG("#fff")}</span>`;
   return `
@@ -219,7 +245,7 @@ function header(){
     <div class="tb-msg">
       <span>${I.truck}<b>Free shipping</b> on orders over ${inr(FREE_SHIP)}</span>
       <span>${I.shield}100% genuine products</span>
-      <span>${I.chat}Order on WhatsApp <b>${WA_SHOW}</b></span>
+      <span class="tb-wa">${I.chat}WhatsApp ${waNums(" / ")}</span>
     </div>
     <div class="links"><a href="#" data-wa="Hi Sabari Global Technology, I want to track my order. Order ID: ">Track Order</a><a href="contact.html">Help Center</a></div>
   </div></div>
@@ -257,6 +283,7 @@ function header(){
     <h5>Browse by type</h5>
     <div class="mcats">${CATS.map(c=>`<a href="shop.html#cat-${c.slug}"><img src="${IMG(c.img)}" alt="" loading="lazy">${c.name}</a>`).join("")}</div>
     <a class="btn btn-wa" href="#" data-wa="Hi Sabari Global Technology, I need help choosing a laptop.">${WA_SVG}Chat on WhatsApp</a>
+    <div class="mnav-wa">${waNums("")}</div>
   </nav>`;
 }
 function footer(){
@@ -283,7 +310,7 @@ function footer(){
       <div><h4>Customer Service</h4><ul><li><a href="#" data-wa="Hi Sabari Global Technology, I want to track my order. Order ID: ">Track Order</a></li><li><a href="contact.html#faq">Shipping &amp; Delivery</a></li><li><a href="contact.html#faq">Returns &amp; Refunds</a></li><li><a href="contact.html#faq">Warranty</a></li><li><a href="contact.html#faq">FAQs</a></li><li><a href="contact.html">Help Center</a></li></ul></div>
       <div><h4>Products &amp; Services</h4><ul>${DEPTS.map(d=>`<li><a href="${d.url}">${d.name}</a></li>`).join("")}</ul></div>
       <div><h4>Contact Us</h4><ul class="contact">
-        <li>${I.chat}<span>WhatsApp orders:<br><b style="color:#fff;user-select:all">${WA_SHOW}</b></span></li>
+        <li>${I.chat}<span>WhatsApp orders:<br>${waNums("<br>")}</span></li>
         <li>${I.phone}<span style="user-select:all">${WA_SHOW}</span></li>
         <li>${I.mail}<span>support@sabariglobaltechnology.com</span></li>
         <li><a class="btn btn-wa btn-sm" href="#" data-wa="Hi Sabari Global Technology, I'd like to order a gadget.">Chat on WhatsApp</a></li>
@@ -291,7 +318,7 @@ function footer(){
       
     </div>
   </div>
-  <div class="copy"><div class="wrap"><span>© 2026 Sabari Global Technology. All Rights Reserved.</span><span>Privacy Policy &nbsp;|&nbsp; Terms &amp; Conditions</span></div></div>
+  <div class="copy"><div class="wrap"><span>© 2026 Sabari Global Technology. All Rights Reserved.</span><span>Privacy Policy &nbsp;|&nbsp; Terms &amp; Conditions</span><span class="made-by">Made by <a href="https://trinityai.in" target="_blank" rel="noopener">trinityai.in</a></span></div></div>
   </footer>
   <button class="to-top" id="toTop" type="button" aria-label="Back to top">${I.arrow}</button>
   <a class="wa-float" href="#" data-wa="Hi Sabari Global Technology, I'd like to order a gadget." aria-label="Order on WhatsApp">${WA_SVG}</a>
@@ -334,7 +361,7 @@ function card(p){
       <div class="quick"><button type="button" data-qv="${p.id}">${I.eye} Quick view</button></div>
     </div>
     <div class="card-body">
-      <div class="meta"><span class="br">${esc(p.brand)}</span><span class="rate"><i>★</i>${p.rating}<small>(${p.rev})</small></span></div>
+      <div class="meta"><span class="br">${esc(p.brand)}</span>${p.refurb ? `<span class="refurb-tag">Refurbished</span>` : `<span class="rate"><i>★</i>${p.rating}<small>(${p.rev})</small></span>`}</div>
       <h3><a href="${pUrl(p)}">${esc(p.name)}</a></h3>
       <div class="pills">${pills}</div>
       <div class="card-foot">
@@ -378,7 +405,7 @@ const openCart = () => { $("#drawer").classList.add("show"); $("#overlay").class
 const closeCart = () => { $("#drawer").classList.remove("show"); $("#overlay").classList.remove("show"); };
 let tt; function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("show"),2400); }
 function addToCart(id,q=1){ cart[id]=(cart[id]||0)+q; saveCart(); renderCart(); toast(byId(id).name+" added to cart"); }
-function wireWa(root=document){ $$("[data-wa]",root).forEach(a=>{ a.href=waLink(a.dataset.wa); a.target="_blank"; a.rel="noopener"; }); }
+function wireWa(root=document){ $$("[data-wa]",root).forEach(a=>{ a.href=waLink(a.dataset.wa, a.dataset.waNum); a.target="_blank"; a.rel="noopener"; }); }
 
 /* ---------- Mount ---------- */
 $("#site-header").innerHTML = header();
@@ -425,8 +452,8 @@ function openQV(id){
     <div class="qv-info">
       <a class="pd-brand" href="shop.html#brand-${slug(p.brand)}">${esc(p.brand)}</a>
       <h2 id="qvTitle">${esc(p.name)}</h2>
-      <div class="stars">${stars(p.rating)}<small>${p.rating} · ${p.rev} reviews</small></div>
-      <div class="pd-price"><b>${inr(p.price)}</b><s>MRP ${inr(p.mrp)}</s><span class="save">Save ${inr(p.mrp-p.price)}</span></div>
+      ${p.refurb ? `<span class="refurb-tag">Refurbished</span>` : `<div class="stars">${stars(p.rating)}<small>${p.rating} · ${p.rev} reviews</small></div>`}
+      <div class="pd-price"><b>${inr(p.price)}</b><s>${p.refurb?"New":"MRP"} ${inr(p.mrp)}</s><span class="save">Save ${inr(p.mrp-p.price)}</span></div>
       <p class="muted qv-about">${esc(p.about||p.spec)}</p>
       <table class="spec-table qv-specs"><tbody>${specs}</tbody></table>
       <div class="buy-row">
@@ -542,8 +569,8 @@ if(page==="home"){
   initHero();
   $("#dealSvg").innerHTML = dealArt();
   if($("#kpis")){
-    const nb = new Set(P.map(p=>p.brand)).size, best = Math.max(...P.map(p=>p.off));
-    $("#kpis").innerHTML = [[P.length+"+","Genuine products in stock"],[nb,"Top brands, one store"],["Up to "+best+"%","Off on selected models"],["7 days","Easy replacement"]]
+    const nb = new Set(NEW.map(p=>p.brand)).size, best = Math.max(...NEW.map(p=>p.off));
+    $("#kpis").innerHTML = [[NEW.length+"+","Genuine products in stock"],[nb,"Top brands, one store"],["Up to "+best+"%","Off on selected models"],["7 days","Easy replacement"]]
       .map(([b,s])=>`<div><b>${b}</b><small>${s}</small></div>`).join("");
   }
   if($("#budget")){
@@ -578,7 +605,7 @@ if(page==="home"){
 
 /* ---------- Shop ---------- */
 if(page==="shop"){
-  const D0 = DEPTS.find(d=>d.key===dept && d.cats);             /* laptops.html / desktops.html show one section only */
+  const D0 = DEPTS.find(d=>d.key===dept && d.cats);             /* laptops, desktops and refurbished-laptops.html show one section only */
   const LIST = D0 ? P.filter(p=>D0.cats.includes(p.cat)) : P;
   const LCATS = D0 ? CATS.filter(c=>D0.cats.includes(c.name)) : CATS;
   const maxPrice = Math.max(...LIST.map(p=>p.price));
@@ -610,7 +637,7 @@ if(page==="shop"){
     const q = F.q.toLowerCase();
     let list = LIST.filter(p =>
       (!F.cats.size || F.cats.has(p.cat)) && (!F.brands.size || F.brands.has(p.brand)) && p.price <= F.max &&
-      (!F.wish || wish.includes(p.id)) && (!F.deals || p.off >= 15) &&
+      (!F.wish || wish.includes(p.id)) && (!F.deals || (p.off >= 15 && !p.refurb)) &&
       (!q || (p.name+" "+p.brand+" "+p.cat+" "+p.spec).toLowerCase().includes(q)));
     const sorters = {popular:(a,b)=>(b.popular||0)-(a.popular||0)||b.rev-a.rev, low:(a,b)=>a.price-b.price, high:(a,b)=>b.price-a.price, discount:(a,b)=>b.off-a.off, rating:(a,b)=>b.rating-a.rating};
     list.sort(sorters[F.sort]);
@@ -648,8 +675,8 @@ if(page==="product"){
       <div class="pd-info">
         <a class="pd-brand" href="shop.html#brand-${slug(p.brand)}">${p.brand}</a>
         <h1>${esc(p.name)}</h1>
-        <div class="stars">${stars(p.rating)}<small>${p.rating} · ${p.rev} reviews</small></div>
-        <div class="pd-price"><b>${inr(p.price)}</b><s>MRP ${inr(p.mrp)}</s><span class="save">Save ${inr(p.mrp-p.price)} (${p.off}%)</span></div>
+        ${p.refurb ? `<span class="refurb-tag">Refurbished</span>` : `<div class="stars">${stars(p.rating)}<small>${p.rating} · ${p.rev} reviews</small></div>`}
+        <div class="pd-price"><b>${inr(p.price)}</b><s>${p.refurb?"New":"MRP"} ${inr(p.mrp)}</s><span class="save">Save ${inr(p.mrp-p.price)} (${p.off}%)</span></div>
         <small class="muted">Inclusive of all taxes</small>
         <ul class="highlights">${hl}</ul>
         <div class="buy-row">
@@ -658,13 +685,13 @@ if(page==="product"){
           <a class="btn btn-wa" id="pdWa" href="${waLink(productMsg(p))}" target="_blank" rel="noopener">${WA_SVG.replace("<svg",'<svg style="width:17px;height:17px;fill:#fff"')}Buy on WhatsApp</a>
           <button class="wish ${wish.includes(p.id)?"on":""}" style="position:static;width:44px;height:44px" data-wish="${p.id}" type="button" aria-label="Save to wishlist">${I.heart}</button>
         </div>
-        <div class="perks"><div>${I.shield}Genuine brand warranty</div><div>${I.truck}Free shipping over ${inr(FREE_SHIP)}</div><div>${I.ret}7-day easy returns</div></div>
+        <div class="perks"><div>${I.shield}${p.refurb?"Photos of the unit on request":"Genuine brand warranty"}</div><div>${I.truck}Free shipping over ${inr(FREE_SHIP)}</div><div>${I.ret}${p.refurb?"Ask for return terms":"7-day easy returns"}</div></div>
         <div class="pin"><input id="pinIn" inputmode="numeric" maxlength="6" placeholder="Enter pincode" aria-label="Pincode"><button type="button" id="pinBtn">CHECK</button></div>
         <div class="pin-msg" id="pinMsg"></div>
       </div>`;
     $("#specBody").innerHTML = `<table class="spec-table"><tbody>${Object.entries(p.specs).map(([k,v])=>`<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join("")}<tr><th>Brand</th><td>${p.brand}</td></tr><tr><th>Category</th><td>${p.cat}</td></tr></tbody></table>`;
-    $("#descBody").innerHTML = `<div class="prose"><p>${esc(p.about)}</p><p>Every product from Sabari Global Technology is brand new, sealed and covered by the official manufacturer warranty. Message us on WhatsApp to confirm stock, ask for the latest price or request a GST invoice for your business.</p></div>`;
-    $("#warBody").innerHTML = `<div class="prose"><p><b>Warranty:</b> ${esc(p.specs.Warranty || "1 year manufacturer warranty")} (onsite or carry-in, as per brand policy).</p><p><b>Returns:</b> 7-day replacement for manufacturing defects or damage in transit. Keep the original box and invoice.</p><p><b>Extended warranty:</b> available on request for most laptops. Ask us on WhatsApp.</p></div>`;
+    $("#descBody").innerHTML = `<div class="prose"><p>${esc(p.about)}</p><p>${p.refurb ? "This is a pre-owned laptop, not a new one. The photo is for reference only and is not the exact unit." : "Every new product from Sabari Global Technology is sealed and covered by the official manufacturer warranty."} Message us on WhatsApp to confirm stock, ask for the latest price or request a GST invoice for your business.</p></div>`;
+    $("#warBody").innerHTML = p.refurb ? `<div class="prose"><p><b>Warranty and returns:</b> these differ from unit to unit for refurbished laptops. Ask us on WhatsApp and get the terms in writing before you pay.</p></div>` : `<div class="prose"><p><b>Warranty:</b> ${esc(p.specs.Warranty || "1 year manufacturer warranty")} (onsite or carry-in, as per brand policy).</p><p><b>Returns:</b> 7-day replacement for manufacturing defects or damage in transit. Keep the original box and invoice.</p><p><b>Extended warranty:</b> available on request for most laptops. Ask us on WhatsApp.</p></div>`;
     const setQ = n => { qty = Math.max(1, Math.min(10, n)); $("#qVal").textContent = qty; $("#pdWa").href = waLink(productMsg(p,qty)); };
     $("#qDec").onclick = () => setQ(qty-1); $("#qInc").onclick = () => setQ(qty+1);
     $("#pdAdd").onclick = () => addToCart(p.id, qty);
@@ -688,10 +715,10 @@ if(page==="deals"){
   $("#dealSvg").innerHTML = dealArt();
   startCountdown();
   $("#brandGrid").innerHTML = BRANDS.slice(0,6).map(b=>{
-    const best = Math.max(...P.filter(p=>p.brand===b).map(p=>p.off));
+    const best = Math.max(...NEW.filter(p=>p.brand===b).map(p=>p.off));
     return `<a class="brand-tile" href="shop.html#brand-${slug(b)}"><b>${b}</b><small>Up to ${best}% off</small></a>`;
   }).join("");
-  $("#dealGrid").innerHTML = P.filter(p=>p.cat!=="Accessories").sort((a,b)=>b.off-a.off).slice(0,8).map(card).join("");
+  $("#dealGrid").innerHTML = NEW.filter(p=>p.cat!=="Accessories").sort((a,b)=>b.off-a.off).slice(0,8).map(card).join("");
   $("#accDeals").innerHTML = P.filter(p=>p.cat==="Accessories").sort((a,b)=>b.off-a.off).slice(0,4).map(card).join("");
 }
 
@@ -714,7 +741,7 @@ if(page==="contact"){
   f.addEventListener("submit", e=>e.preventDefault());
 }
 
-/* ---------- Enquiry forms (printers, networking, refurbished, service) ----------
+/* ---------- Enquiry forms (printers, networking, refurbished, sales, service) ----------
    Every field with a data-label goes into the WhatsApp message. */
 $$("form[data-enquiry]").forEach(f=>{
   const send = $("[data-send]", f), err = $(".err", f), fields = $$("[data-label]", f);
